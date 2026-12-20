@@ -602,6 +602,139 @@
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
   }
+
+  /* ---------- Landing: title screen + mode select ---------- */
+  .hud-top{
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);padding-bottom:12px;
+  }
+  .hud-top .hud-top-r{color:var(--amber)}
+  .marquee{
+    border:2px solid var(--amber-dark);background:#16120c;
+    padding:16px 20px 18px;text-align:center;
+    box-shadow:6px 6px 0 rgba(0,0,0,.55);
+  }
+  .bulbs{
+    height:14px;
+    background-image:radial-gradient(circle at 7px 7px,var(--amber) 3.5px,transparent 4.5px);
+    background-size:28px 14px;background-repeat:repeat-x;background-position:center;
+  }
+  .marquee-kicker{
+    display:flex;align-items:center;gap:14px;margin:16px 0 0;color:var(--amber);
+    font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:16px;
+    letter-spacing:.4em;text-transform:uppercase;text-indent:.4em;
+  }
+  .marquee-kicker::before,.marquee-kicker::after{content:"";flex:1;height:1px;background:var(--amber-dark)}
+  .marquee h1.title{
+    font-size:clamp(72px,16vw,128px);line-height:.88;margin-top:10px;
+    text-shadow:.045em .045em 0 #6e2a16;
+  }
+  .marquee h1.title .l2{margin-left:0}
+  .tagline{
+    font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;
+    font-size:clamp(19px,4.5vw,23px);line-height:1.4;color:var(--paper-dim);margin:14px auto 0;max-width:460px;
+  }
+  .marquee-stats{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin:18px auto 16px;max-width:520px;
+    border:1px solid var(--line);background:var(--bg2);
+  }
+  .marquee-stats span{
+    flex:1;padding:9px 6px 10px;border-left:1px solid var(--line-soft);
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);white-space:nowrap;
+  }
+  .marquee-stats span:first-child{border-left:none}
+  .marquee-stats b{
+    display:block;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:28px;
+    line-height:1.05;color:var(--amber);letter-spacing:.02em;
+  }
+  .menu-label{
+    display:flex;align-items:center;gap:14px;margin:30px 0 16px;color:var(--paper);
+    font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:22px;
+    letter-spacing:.3em;text-transform:uppercase;
+  }
+  .menu-label::after{content:"";flex:1;height:2px;background:var(--line)}
+  .menu-label i{font-style:normal;color:var(--amber);animation:blink 1.1s steps(2,start) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .mode-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .mode{
+    border:1.5px solid var(--line);background:var(--bg2);padding:20px;
+    box-shadow:5px 5px 0 rgba(0,0,0,.5);
+    display:flex;flex-direction:column;min-width:0;
+  }
+  .mode-wide{grid-column:1/-1}
+  .mode-feature{border:2px solid var(--amber);background:#181209}
+  .mode-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .mode-tag{
+    border:1.5px solid var(--amber-dark);color:var(--amber);padding:3px 9px 2px;
+    font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:14px;
+    letter-spacing:.2em;text-transform:uppercase;
+  }
+  .mode-feature .mode-tag{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+  .mode-meta{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);text-align:right;
+  }
+  .mode-title{
+    font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase;
+    font-size:clamp(38px,7vw,48px);line-height:.95;letter-spacing:.01em;margin:14px 0 0;display:block;
+  }
+  .mode-feature .mode-title{font-size:clamp(48px,9vw,64px)}
+  .mode-title .daily-no{color:var(--amber)}
+  .mode-desc{font-size:15px;line-height:1.55;color:var(--paper-dim);margin:10px 0 0}
+  .mode-desc b{color:var(--paper)}
+  .mode-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .mode-chips span{
+    border:1px solid var(--line);color:var(--paper-dim);padding:4px 9px;
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  }
+  #screen-landing .play-row{margin-top:auto;padding-top:18px}
+  #screen-landing .btn-primary,#screen-landing .btn-ink,#screen-landing .btn-ghost{
+    width:100%;text-align:center;font-size:23px;font-weight:700;letter-spacing:.12em;
+    padding:14px 18px 13px;border-width:2px;
+  }
+  #screen-landing .btn-ghost{border-color:var(--paper-dim)}
+  #screen-landing .btn-primary:hover,#screen-landing .btn-ink:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 rgba(0,0,0,.6)}
+  #screen-landing .btn-primary:active,#screen-landing .btn-ink:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(0,0,0,.6)}
+  .mode .live-btns{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .lvl-track{display:flex;border:1.5px solid var(--line);background:var(--bg2);margin-top:18px}
+  .lvl{flex:1;min-width:0;padding:10px 6px 11px;text-align:center;border-left:1px solid var(--line-soft)}
+  .lvl:first-child{border-left:none}
+  .lvl span{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--amber)}
+  .lvl b{
+    display:block;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase;
+    font-size:19px;line-height:1.1;margin-top:3px;letter-spacing:.02em;
+  }
+  .lvl small{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .lvl-final{background:var(--amber);color:var(--ink)}
+  .lvl-final span{color:var(--ink)}
+  .lvl-final small{color:#5c4212;font-weight:600}
+  #screen-landing .sel-label{margin:18px 0 8px}
+  #screen-landing .cats{display:grid;gap:8px}
+  #screen-landing .cats-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #screen-landing .cats-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #screen-landing .cat,#screen-landing .diff{border-width:1.5px;padding:12px 14px;min-width:0;overflow-wrap:break-word}
+  #screen-landing .cat[aria-pressed="true"],#screen-landing .diff[aria-pressed="true"]{box-shadow:3px 3px 0 rgba(0,0,0,.6)}
+  #screen-landing .how{margin-top:18px;background:var(--bg2);border:1px solid var(--line)}
+  #screen-landing .how div{padding:12px 14px 14px;min-width:0}
+  #screen-landing .how div:first-child{padding-left:14px}
+  #screen-landing .how p{font-size:13px;color:var(--paper-dim)}
+  #screen-landing .daily-result{margin-top:14px}
+  #screen-landing .code-entry{margin-top:0}
+  #screen-landing .code-row{margin-top:16px}
+  #screen-landing .code-row input{padding:13px 14px;font-size:16px;border-width:1.5px;text-transform:uppercase}
+  #screen-landing .code-row button{border:2px solid var(--paper-dim);font-weight:700;letter-spacing:.12em;padding:10px 22px}
+  #screen-landing .challenge-banner{margin-top:16px;border-width:2px;box-shadow:5px 5px 0 rgba(0,0,0,.5)}
+  #screen-landing footer{margin-top:26px;text-align:center}
+  @media (max-width:640px){
+    .mode-grid{grid-template-columns:minmax(0,1fr)}
+    #screen-landing .cats-4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .lvl b{font-size:14px;letter-spacing:0;overflow-wrap:anywhere}
+    .lvl{padding:9px 3px 10px}
+    .marquee{padding:14px 14px 16px}
+    .hud-top .hud-top-r{display:none}
+  }
 </style>
 </head>
 <body>
@@ -609,128 +742,142 @@
 
   <!-- LANDING -->
   <section id="screen-landing">
-    <div class="issue-line">
-      <span id="issue-line">Faces last</span>
-      <span>35mm &middot; DCP &middot; One sitting</span>
-    </div>
-    <div class="masthead">
-      <div class="now-showing">Now showing</div>
-      <div class="title-row">
-        <h1 class="title">Still Got<span class="l2">It<span class="q">?</span></span></h1>
-        <div class="leader" aria-hidden="true"><i></i><span>35<small>mm</small></span></div>
-      </div>
-      <div class="standfirst">
-        <p>Five formats, one sitting: a cropped frame, a missing word, a cast list, a song, and one deep cut from memory. The house lights are down. <b>Waiting costs points.</b></p>
-        <div class="colophon">941 films<br>Hollywood + Bollywood<br>Subtitles: none needed</div>
-      </div>
-      <div class="billing"><b>Still Got It?</b> presents a quiz in five formats &middot; starring 941 films &middot; photography: one cropped frame at a time &middot; cast in order of appearance, supporting first &middot; music: one song, no chorus &middot; directed by your memory</div>
-      <div class="challenge-banner hidden" id="challenge-banner"></div>
+    <div class="hud-top">
+      <span id="issue-line">Daily</span>
+      <span class="hud-top-r">941 films &middot; Hollywood + Bollywood</span>
     </div>
 
-    <div class="index-row" id="daily-card">
-      <div class="index-head">
-        <span class="index-no">01</span>
-        <h2 class="index-title">The Daily <span class="daily-no" id="daily-num">#1</span></h2>
-        <span class="slot">Tonight only</span>
-        <div class="index-meta"><span id="daily-date"></span><br><span id="daily-streak">Streak: 0 days</span></div>
+    <header class="marquee">
+      <div class="bulbs" aria-hidden="true"></div>
+      <p class="marquee-kicker">The movie quiz</p>
+      <h1 class="title">Still Got<span class="l2">It<span class="q">?</span></span></h1>
+      <p class="tagline">Name the film before the frame gives it away.</p>
+      <div class="marquee-stats">
+        <span><b>5</b>Modes</span>
+        <span><b>941</b>Films</span>
+        <span><b>2&ndash;8</b>Players live</span>
       </div>
-      <p class="index-desc" id="daily-desc">Same <b>five films for everyone</b> today, Movie Buff rules. One scored attempt. The streak is watching.</p>
-      <div class="daily-result hidden" id="daily-result"></div>
-      <div class="play-row"><button class="btn-ink" id="daily-btn">Play today's Daily &rarr;</button></div>
+      <div class="bulbs" aria-hidden="true"></div>
+    </header>
+    <div class="challenge-banner hidden" id="challenge-banner"></div>
+
+    <p class="menu-label"><i aria-hidden="true">&#9654;</i>Select mode</p>
+
+    <div class="mode-grid">
+      <article class="mode" id="daily-card">
+        <div class="mode-head">
+          <span class="mode-tag">Daily quest</span>
+          <span class="mode-meta" id="daily-date"></span>
+        </div>
+        <h2 class="mode-title">The Daily <span class="daily-no" id="daily-num">#1</span></h2>
+        <p class="mode-desc" id="daily-desc">Same <b>5 films for everyone</b> today. One shot &mdash; streak on the line.</p>
+        <div class="mode-chips">
+          <span>5 films</span>
+          <span id="daily-streak">&#9733; Streak 0 days</span>
+        </div>
+        <div class="daily-result hidden" id="daily-result"></div>
+        <div class="play-row"><button class="btn-ink" id="daily-btn">&#9654; Play Daily</button></div>
+      </article>
+
+      <article class="mode" id="live-card">
+        <div class="mode-head">
+          <span class="mode-tag">Multiplayer</span>
+          <span class="mode-meta">2&ndash;8 players</span>
+        </div>
+        <h2 class="mode-title">Live Rooms</h2>
+        <p class="mode-desc">The Gauntlet with friends: same 9 questions, same second. <b>Fastest correct</b> takes the points.</p>
+        <div class="mode-chips">
+          <span>4-char code</span>
+          <span>Live standings</span>
+          <span>Rematch</span>
+        </div>
+        <div class="play-row live-btns">
+          <button class="btn-primary" id="live-open-create">&#9654; Create room</button>
+          <button class="btn-ghost" id="live-open-join">Join with code</button>
+        </div>
+      </article>
+
+      <article class="mode mode-wide mode-feature" id="gauntlet-card">
+        <div class="mode-head">
+          <span class="mode-tag">Main event</span>
+          <span class="mode-meta">9 questions &middot; ~3 min</span>
+        </div>
+        <h2 class="mode-title">The Gauntlet</h2>
+        <p class="mode-desc">Five formats, one run. Score and streak carry through every level &mdash; and the final round pays <b>double</b>.</p>
+        <div class="lvl-track" aria-label="Gauntlet levels">
+          <div class="lvl"><span>I</span><b>Still</b><small>&times;2</small></div>
+          <div class="lvl"><span>II</span><b>Dialogue</b><small>&times;2</small></div>
+          <div class="lvl"><span>III</span><b>Cast</b><small>&times;2</small></div>
+          <div class="lvl"><span>IV</span><b>Song/Plot</b><small>&times;2</small></div>
+          <div class="lvl lvl-final"><span>V</span><b>Deep Cut</b><small>2&times; pts</small></div>
+        </div>
+        <p class="sel-label" id="gcat-label">Library</p>
+        <div class="cats cats-3" role="group" aria-labelledby="gcat-label">
+          <button class="cat" data-gcat="mixed" aria-pressed="true">Mixed<small>Both</small></button>
+          <button class="cat" data-gcat="hollywood" aria-pressed="false">Hollywood<small>English</small></button>
+          <button class="cat" data-gcat="bollywood" aria-pressed="false">Bollywood<small>Hindi</small></button>
+        </div>
+        <div class="play-row"><button class="btn-primary" id="gauntlet-btn">&#9654; Run the Gauntlet</button></div>
+      </article>
+
+      <article class="mode mode-wide" id="classic-card">
+        <div class="mode-head">
+          <span class="mode-tag">Free play</span>
+          <span class="mode-meta">5 stills &middot; ~1 min</span>
+        </div>
+        <h2 class="mode-title">Classic Stills</h2>
+        <p class="mode-desc">One cropped frame, four titles, clock running. Pick your difficulty.</p>
+
+        <p class="sel-label" id="diff-label">Difficulty</p>
+        <div class="cats cats-4" role="group" aria-labelledby="diff-label">
+          <button class="diff" data-diff="casual" aria-pressed="false">Casual<small>Full frame &middot; 10s &middot; famous ones</small></button>
+          <button class="diff" data-diff="buff" aria-pressed="true">Movie Buff<small>Crop reveals &middot; 8s</small></button>
+          <button class="diff" data-diff="cinephile" aria-pressed="false">Cinephile<small>Deep crop &middot; B&amp;W &middot; 6s &middot; 2&times; pts</small></button>
+          <button class="diff" data-diff="archivist" aria-pressed="false">The Archivist<small>Extreme crop &middot; B&amp;W &middot; 5s &middot; 3&times; &middot; no hints</small></button>
+        </div>
+
+        <p class="sel-label" id="cat-label">Library</p>
+        <div class="cats cats-3" role="group" aria-labelledby="cat-label">
+          <button class="cat" data-cat="mixed" aria-pressed="true">Mixed<small>941 films</small></button>
+          <button class="cat" data-cat="hollywood" aria-pressed="false">Hollywood<small>500 films</small></button>
+          <button class="cat" data-cat="bollywood" aria-pressed="false">Bollywood<small>441 films</small></button>
+        </div>
+
+        <div class="how">
+          <div><div class="n">5</div><p>rounds, one still each</p></div>
+          <div><div class="n" id="how-time">8s</div><p id="how-time-text">per film while the crop zooms out. Early = big points.</p></div>
+          <div><div class="n">&#9733;</div><p id="how-risk">Streaks pay bonuses. Hints cost points. Wrong &minus;150.</p></div>
+        </div>
+
+        <div class="play-row"><button class="btn-primary" id="play-btn">&#9654; Play Classic</button></div>
+      </article>
+
+      <article class="mode" id="deepcut-card">
+        <div class="mode-head">
+          <span class="mode-tag">Hard mode</span>
+          <span class="mode-meta">3 prompts &middot; 15s each</span>
+        </div>
+        <h2 class="mode-title">Deep Cut</h2>
+        <p class="mode-desc">No stills. We name a star, you name one of their films from memory. The blockbuster pays 100 &mdash; the obscure one pays <b>1,000</b>.</p>
+        <div class="play-row"><button class="btn-primary" id="deepcut-btn">&#9654; Play Deep Cut</button></div>
+      </article>
+
+      <article class="mode code-entry">
+        <div class="mode-head">
+          <span class="mode-tag">Vs a friend</span>
+          <span class="mode-meta">Same 5 films</span>
+        </div>
+        <label class="mode-title" for="code-input">Challenge code</label>
+        <p class="mode-desc">Paste a friend&rsquo;s code. Same films, same order &mdash; <b>beat their score</b>.</p>
+        <div class="code-row">
+          <input id="code-input" type="text" placeholder="e.g. 8F5HYF6" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button id="code-btn" type="button">Load</button>
+        </div>
+        <div class="code-msg" id="code-msg" role="status"></div>
+      </article>
     </div>
 
-    <div class="index-row" id="gauntlet-card">
-      <div class="index-head">
-        <span class="index-no">02</span>
-        <h2 class="index-title">The Gauntlet</h2>
-        <span class="slot">Feature presentation</span>
-        <div class="index-meta">Five levels · nine questions<br>Runtime: about three minutes</div>
-      </div>
-      <p class="index-desc">One run, five different tests of movie knowledge. Your score and streak carry through every level — and the final Deep Cut pays <b>double</b>, so nobody is out of it until the end.</p>
-      <div class="g-levels" aria-label="Gauntlet levels">
-        <div class="g-level"><span>I</span><b>The Still</b><small>&times;2 · cropped frame</small></div>
-        <div class="g-level"><span>II</span><b>The Dialogue</b><small>&times;2 · missing word</small></div>
-        <div class="g-level"><span>III</span><b>The Cast</b><small>&times;2 · billing order</small></div>
-        <div class="g-level"><span>IV</span><b>Song / Plot</b><small>&times;2 · song, then synopsis</small></div>
-        <div class="g-level"><span>V</span><b>Deep Cut</b><small>&times;1 · final reel · 2&times; pts</small></div>
-      </div>
-      <p class="sel-label" id="gcat-label">Gauntlet library</p>
-      <div class="cats" role="group" aria-labelledby="gcat-label">
-        <button class="cat" data-gcat="mixed" aria-pressed="true">Mixed<small>Double bill</small></button>
-        <button class="cat" data-gcat="hollywood" aria-pressed="false">Hollywood<small>English-language</small></button>
-        <button class="cat" data-gcat="bollywood" aria-pressed="false">Bollywood<small>Hindi cinema</small></button>
-      </div>
-      <div class="play-row"><button class="btn-primary" id="gauntlet-btn">Run the Gauntlet &rarr;</button></div>
-    </div>
-
-    <div class="index-row" id="live-card">
-      <div class="index-head">
-        <span class="index-no">03</span>
-        <h2 class="index-title">Live Rooms</h2>
-        <span class="slot">Double feature</span>
-        <div class="index-meta">2&ndash;8 players &middot; one code<br>The Gauntlet, in sync</div>
-      </div>
-      <p class="index-desc">Create a room, share the <b>4-character code</b>, and run the Gauntlet together: same nine questions at the same second. Fastest correct scores most, a wrong answer locks you out, and the standings shuffle after every question. Rematch in one tap.</p>
-      <div class="play-row">
-        <button class="btn-primary" id="live-open-create">Create a room &rarr;</button>
-        <button class="btn-ghost" id="live-open-join">Join with a code</button>
-      </div>
-    </div>
-
-    <div class="index-row">
-      <div class="index-head">
-        <span class="index-no">04</span>
-        <h2 class="index-title">Classic stills</h2>
-        <span class="slot">Matinee &middot; all day</span>
-        <div class="index-meta">Five reels<br>Runtime: about a minute</div>
-      </div>
-      <p class="index-desc">Free play, as often as you like. Wrong answers cost you; guessing is still free-ish.</p>
-
-      <p class="sel-label" id="diff-label">Difficulty</p>
-      <div class="cats" role="group" aria-labelledby="diff-label">
-        <button class="diff" data-diff="casual" aria-pressed="false">Casual<small>Full frame · 10s · the famous ones</small></button>
-        <button class="diff" data-diff="buff" aria-pressed="true">Movie Buff<small>Crop reveals · 8s · well-known</small></button>
-        <button class="diff" data-diff="cinephile" aria-pressed="false">Cinephile<small>Deep crop · black-and-white · 6s · obscure · 2&times;</small></button>
-        <button class="diff" data-diff="archivist" aria-pressed="false">The Archivist<small>Extreme crop · black-and-white · 5s · deep cuts · 3&times; · no hints</small></button>
-      </div>
-
-      <p class="sel-label" id="cat-label">Library</p>
-      <div class="cats" role="group" aria-labelledby="cat-label">
-        <button class="cat" data-cat="mixed" aria-pressed="true">Mixed<small>500 + 441 · double bill</small></button>
-        <button class="cat" data-cat="hollywood" aria-pressed="false">Hollywood<small>500 films</small></button>
-        <button class="cat" data-cat="bollywood" aria-pressed="false">Bollywood<small>441 films</small></button>
-      </div>
-
-      <div class="play-row"><button class="btn-primary" id="play-btn">Play classic &rarr;</button></div>
-
-      <div class="how">
-        <div><div class="n">5</div><p>reels per game, one frame each</p></div>
-        <div><div class="n" id="how-time">8s</div><p id="how-time-text">on the clock while the crop zooms out — answering early scores big</p></div>
-        <div><div class="n">&#9733;</div><p id="how-risk">streaks earn bonuses. Hints cost you, wrong answers &minus;150.</p></div>
-      </div>
-    </div>
-
-    <div class="index-row" id="deepcut-card">
-      <div class="index-head">
-        <span class="index-no">05</span>
-        <h2 class="index-title">Deep Cut</h2>
-        <span class="slot">Late show</span>
-        <div class="index-meta">Three prompts<br>15 seconds each</div>
-      </div>
-      <p class="index-desc">No stills. We name a star, you name one of their films from memory. Everyone says the blockbuster (100 points). The obscure one pays <b>1,000</b>.</p>
-      <div class="play-row"><button class="btn-ghost" id="deepcut-btn">Play Deep Cut &rarr;</button></div>
-    </div>
-
-    <div class="code-entry">
-      <label for="code-input">Got a challenge code from a friend?</label>
-      <div class="code-row">
-        <input id="code-input" type="text" placeholder="Paste a code — e.g. 8F5HYF6" autocomplete="off" autocapitalize="characters" spellcheck="false">
-        <button id="code-btn" type="button">Load</button>
-      </div>
-      <div class="code-msg" id="code-msg" role="status"></div>
-    </div>
-
-    <footer>Stills belong to their films' owners. The original 100 were gathered from public sources; the wider library uses backdrop images via TMDB (The Movie Database) — this game uses the TMDB image CDN but is not endorsed by TMDB. No popcorn was harmed. Please silence your phones.</footer>
+    <footer>Stills belong to their films&rsquo; owners; the wider library uses backdrop images via the TMDB image CDN &mdash; not endorsed by TMDB.</footer>
   </section>
 
   <!-- GAME -->
@@ -890,7 +1037,7 @@
         </div>
       </div>
       <div class="live-msg" id="live-msg" role="status" aria-live="polite"></div>
-      <button class="live-back" id="live-back-btn">&larr; Back to the programme</button>
+      <button class="live-back" id="live-back-btn">&larr; Back to menu</button>
     </div>
 
     <div id="live-lobby" class="hidden">
@@ -940,7 +1087,7 @@
       <span class="timer-secs" id="dc-timer-secs">00:15.0</span>
     </div>
     </div>
-    <p class="dc-kicker">Deep Cut — from memory, no programme notes</p>
+    <p class="dc-kicker">Deep Cut — from memory</p>
     <div class="dc-name" id="dc-name">Name a Shah Rukh Khan film.</div>
     <p class="dc-sub" id="dc-sub">Type any movie of theirs from memory. <b>Obscurer = more points</b> (100 &rarr; 1,000). Spelling doesn't have to be perfect.</p>
     <form class="dc-form" id="dc-form" autocomplete="off">
@@ -988,7 +1135,7 @@
       <div class="end-actions">
         <button class="share-btn" id="share-result-btn">Share result</button>
         <button class="again-btn" id="again-btn">Play again &rarr;</button>
-        <button class="again-btn hidden" id="back-btn">&larr; Back to the programme</button>
+        <button class="again-btn hidden" id="back-btn">&larr; Back to menu</button>
         <p class="share-note" id="share-note"></p>
       </div>
     </div>
@@ -1218,7 +1365,7 @@ function classicGame(cat, diff, seed){
 function clearChallenge(){
   state.challenge = null;
   $('challenge-banner').classList.add('hidden');
-  $('play-btn').innerHTML = 'Play classic &rarr;';
+  $('play-btn').innerHTML = '&#9654; Play Classic';
 }
 function syncSelectors(){
   document.querySelectorAll('[data-cat]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.cat===state.category ? 'true':'false'); });
@@ -1226,17 +1373,17 @@ function syncSelectors(){
   var c = cfg();
   $('how-time').textContent = (c.time/1000) + 's';
   $('how-time-text').textContent = state.difficulty==='casual'
-    ? 'on the clock, full frame — faster answers score more'
+    ? 'per film, full frame. Faster = more points.'
     : state.difficulty==='archivist'
-    ? 'on the clock, extreme black-and-white crop that never fully reveals'
+    ? 'per film, extreme B&W crop that never fully reveals.'
     : state.difficulty==='cinephile'
-    ? 'on the clock, deep black-and-white crop — colour only creeps in late'
-    : 'on the clock while the crop zooms out — answering early scores big';
+    ? 'per film, deep B&W crop. Colour creeps in late.'
+    : 'per film while the crop zooms out. Early = big points.';
   $('how-risk').textContent = state.difficulty==='casual'
-    ? 'famous films only. Streaks earn bonuses. Hints cost you.'
+    ? 'Famous films only. Streaks pay bonuses. Hints cost points.'
     : state.difficulty==='archivist'
-    ? 'deep cuts only, no hints, wrong answers −500. Scores ×3.'
-    : 'streaks earn bonuses. Hints cost you, wrong answers −' + c.wrong + (c.mult>1 ? '. Scores ×' + c.mult + '.' : '.');
+    ? 'Deep cuts only. No hints. Wrong −500. Scores ×3.'
+    : 'Streaks pay bonuses. Hints cost points. Wrong −' + c.wrong + (c.mult>1 ? '. Scores ×' + c.mult + '.' : '.');
 }
 document.querySelectorAll('[data-cat]').forEach(function(btn){
   btn.addEventListener('click', function(){
@@ -1262,7 +1409,7 @@ function armChallenge(ch, sourceLabel){
   banner.textContent = (ch.code ? 'Challenge ' + ch.code + ': ' : 'A challenge: ') +
     'same five films, same order, ' + DIFFS[ch.diff].name + ' rules. Beat their score.';
   banner.classList.remove('hidden');
-  $('play-btn').innerHTML = 'Accept the challenge &rarr;';
+  $('play-btn').innerHTML = '&#9654; Accept challenge';
   if(sourceLabel) $('code-msg').textContent = '';
 }
 function loadCodeFromInput(){
@@ -1290,7 +1437,7 @@ $('again-btn').addEventListener('click', function(){
   state.challenge = null;
   show('landing');
   $('challenge-banner').classList.add('hidden');
-  $('play-btn').innerHTML = 'Play classic &rarr;';
+  $('play-btn').innerHTML = '&#9654; Play Classic';
   renderDailyCard();
 });
 function show(name){
@@ -1535,7 +1682,7 @@ function endGame(){
   $('stat-diff').textContent = cfg().name;
   $('stat-diff-label').textContent = 'Difficulty';
   $('recap-title').textContent = 'Your five';
-  $('again-btn').textContent = isDaily ? '← Back to the programme' : 'Play again →';
+  $('again-btn').textContent = isDaily ? '← Back to menu' : 'Play again →';
   $('back-btn').classList.add('hidden');
   state.shareText = isDaily
     ? '🎬 Still Got It? · Daily #' + state.daily.num + '\n' + gridSquares(state.results) + ' ' + state.correct + '/5 · ' + fmt(state.score) + ' pts · 🔥' + store.streak
@@ -1801,9 +1948,9 @@ function fmtCountdown(ms){
 function renderDailyCard(){
   var today = utcDateStr(), d = dailyFor(today), store = loadDailyStore();
   var issueEl = $('issue-line');
-  if(issueEl){ var idt = new Date(Date.parse(today + 'T00:00:00Z')); issueEl.textContent = idt.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).toUpperCase() + ' · Programme No. ' + d.num + ' · Faces last'; }
+  if(issueEl){ var idt = new Date(Date.parse(today + 'T00:00:00Z')); issueEl.textContent = idt.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).toUpperCase() + ' · Daily #' + d.num; }
   $('daily-num').textContent = '#' + d.num;
-  $('daily-streak').textContent = 'Streak: ' + effectiveStreak(store) + (effectiveStreak(store)===1 ? ' day' : ' days');
+  $('daily-streak').textContent = '★ Streak ' + effectiveStreak(store) + (effectiveStreak(store)===1 ? ' day' : ' days');
   var dt = new Date(Date.parse(today + 'T00:00:00Z'));
   $('daily-date').textContent = dt.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric', timeZone:'UTC'}) + ' · UTC';
   var btn = $('daily-btn'), res = $('daily-result');
@@ -1813,12 +1960,12 @@ function renderDailyCard(){
       '<br>Streak: ' + store.streak + (store.streak===1 ? ' day' : ' days') + (store.best > store.streak ? ' (best ' + store.best + ')' : '') +
       ' · Next Daily in <b id="daily-countdown">' + fmtCountdown(msToNextDaily()) + '</b>';
     res.classList.remove('hidden');
-    $('daily-desc').textContent = 'Today\'s Daily is in the books. The Gauntlet, Classic stills and Deep Cut below are unlimited.';
-    btn.disabled = true; btn.textContent = 'Done for today — back tomorrow';
+    $('daily-desc').textContent = 'Today\'s Daily is done. Gauntlet, Classic and Deep Cut are unlimited.';
+    btn.disabled = true; btn.textContent = '✓ Done — back tomorrow';
   } else {
     res.classList.add('hidden');
-    $('daily-desc').innerHTML = 'Same <b>five films for everyone</b> today, Movie Buff rules. One scored attempt. The streak is watching.';
-    btn.disabled = false; btn.innerHTML = 'Play today\'s Daily &rarr;';
+    $('daily-desc').innerHTML = 'Same <b>5 films for everyone</b> today. One shot — streak on the line.';
+    btn.disabled = false; btn.innerHTML = '&#9654; Play Daily';
   }
 }
 setInterval(function(){
@@ -3347,7 +3494,7 @@ function endGauntlet(){
   } else {
     $('live-final').classList.add('hidden');
     $('again-btn').classList.remove('hidden');
-    $('back-btn').innerHTML = '&larr; Back to the programme';
+    $('back-btn').innerHTML = '&larr; Back to menu';
   }
   countUp(gauntlet.score);
 }
