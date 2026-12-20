@@ -551,17 +551,17 @@
   .live-standings-head{padding:10px 14px;border-bottom:1px solid var(--line);font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:16px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
   .live-standing-row{display:flex;align-items:baseline;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line-soft)}
   .live-standing-row:last-child{border-bottom:none}
-  .live-standing-row.leader{background:var(--bg3)}
+  .live-standing-row.is-leader{background:var(--bg3)}
   .live-standing-row.gone{opacity:.45}
   .live-rank{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:22px;color:var(--muted);width:26px;flex:none}
-  .live-standing-row.leader .live-rank{color:var(--amber)}
+  .live-standing-row.is-leader .live-rank{color:var(--amber)}
   .live-sname{flex:1;min-width:0;font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:19px;overflow-wrap:anywhere}
   .live-you{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .live-wins{color:var(--amber);font-size:14px}
   .live-last{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--muted);min-width:56px;text-align:right}
   .live-last.pos{color:var(--green-soft)} .live-last.neg{color:var(--red-soft)}
   .live-total{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:26px;min-width:74px;text-align:right;font-variant-numeric:tabular-nums}
-  .live-standing-row.leader .live-total{color:var(--amber)}
+  .live-standing-row.is-leader .live-total{color:var(--amber)}
   .live-reactions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
   .live-reactions-label{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
   .live-react-btn{background:transparent;border:1px solid var(--line);color:var(--paper);padding:7px 14px;min-height:38px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:17px;letter-spacing:.1em;text-transform:uppercase}
@@ -4616,7 +4616,7 @@ function liveRenderStandings(el, title){
   var sorted = liveSortedPlayers();
   var html = '<div class="live-standings-head">' + gauntletEscape(title) + '</div>';
   sorted.forEach(function(p, i){
-    html += '<div class="live-standing-row' + (i === 0 ? ' leader' : '') +
+    html += '<div class="live-standing-row' + (i === 0 ? ' is-leader' : '') +
       (p.connected ? '' : ' gone') + '">' +
       '<span class="live-rank">' + (i + 1) + '</span>' +
       '<span class="live-sname">' + gauntletEscape(p.name) +
