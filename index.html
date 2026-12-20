@@ -203,6 +203,8 @@
   }
   #score,#g-score,#dc-score{color:var(--amber)}
   .dots{display:flex;gap:5px;margin-top:5px}
+  #g-dots{flex-wrap:wrap;gap:3px;max-width:150px}
+  #g-dots .dot{width:7px;height:7px}
   .dot{width:10px;height:10px;border:1.5px solid var(--muted);background:transparent}
   .dot.now{background:var(--amber);border-color:var(--amber)}
   .dot.hit{background:var(--green);border-color:var(--green)}
@@ -785,7 +787,7 @@
           <span class="mode-meta">2&ndash;8 players</span>
         </div>
         <h2 class="mode-title">Live Rooms</h2>
-        <p class="mode-desc">The Gauntlet with friends: same 9 questions, same second. <b>Fastest correct</b> takes the points.</p>
+        <p class="mode-desc">The Gauntlet with friends: same 21 questions, same second. <b>Fastest correct</b> takes the points.</p>
         <div class="mode-chips">
           <span>4-char code</span>
           <span>Live standings</span>
@@ -800,15 +802,15 @@
       <article class="mode mode-wide mode-feature" id="gauntlet-card">
         <div class="mode-head">
           <span class="mode-tag">Main event</span>
-          <span class="mode-meta">9 questions &middot; ~3 min</span>
+          <span class="mode-meta">21 questions &middot; ~7 min</span>
         </div>
         <h2 class="mode-title">The Gauntlet</h2>
         <p class="mode-desc">Five formats, one run. Score and streak carry through every level &mdash; and the final round pays <b>double</b>.</p>
         <div class="lvl-track" aria-label="Gauntlet levels">
-          <div class="lvl"><span>I</span><b>Still</b><small>&times;2</small></div>
-          <div class="lvl"><span>II</span><b>Dialogue</b><small>&times;2</small></div>
-          <div class="lvl"><span>III</span><b>Cast</b><small>&times;2</small></div>
-          <div class="lvl"><span>IV</span><b>Song/Plot</b><small>&times;2</small></div>
+          <div class="lvl"><span>I</span><b>Still</b><small>&times;5</small></div>
+          <div class="lvl"><span>II</span><b>Dialogue</b><small>&times;5</small></div>
+          <div class="lvl"><span>III</span><b>Cast</b><small>&times;5</small></div>
+          <div class="lvl"><span>IV</span><b>Song/Plot</b><small>&times;5</small></div>
           <div class="lvl lvl-final"><span>V</span><b>Deep Cut</b><small>2&times; pts</small></div>
         </div>
         <p class="sel-label" id="gcat-label">Library</p>
@@ -941,7 +943,7 @@
       </div>
       <div class="sb-cell">
         <span class="sb-label">Question</span>
-        <span class="sb-value" id="g-question-label">1 / 9</span>
+        <span class="sb-value" id="g-question-label">1 / 21</span>
         <div class="dots" id="g-dots" aria-hidden="true"></div>
       </div>
       <div class="sb-cell">
@@ -1015,7 +1017,7 @@
   <!-- LIVE ROOMS -->
   <section id="screen-live" class="hidden">
     <p class="live-kicker">Live Rooms &middot; The Gauntlet, together</p>
-    <h2 class="live-title">Same nine questions.<br>Same second.</h2>
+    <h2 class="live-title">Same 21 questions.<br>Same second.</h2>
     <p class="live-desc">One person hosts, everyone else joins with a 4-character code. No account, nothing to install. The host's phone runs the room, so <b>keep this tab open</b> while you play.</p>
 
     <div id="live-entry">
@@ -1214,9 +1216,6 @@ function signed(n){ return (n>0?'+':'') + fmt(n); }
 function timecode(ms){ var sec = Math.max(0, ms)/1000, whole = Math.floor(sec);
   return '00:' + (whole<10?'0':'') + whole + '.' + Math.floor((sec-whole)*10); }
 function cfg(){ return DIFFS[state.difficulty]; }
-
-/* GitHub Pages deploy: local stills ship as base64 text (binary push is not
-   available through the connector) and are resolved on demand. */
 var __stillCache = {};
 function resolveStill(path){
   if(!path || path.indexOf('assets/') !== 0) return path;
@@ -2222,8 +2221,8 @@ function endDeepCut(){
 
 
 /* ---------- The Gauntlet ----------
-   Five levels, nine questions, one carried score:
-   Still x2, Dialogue x2, Cast x2, Song/Plot x2, Deep Cut x1 (boss, double points).
+   Five levels, twenty-one questions, one carried score:
+   Still x5, Dialogue x5, Cast x5, Song/Plot x5, Deep Cut x1 (boss, double points).
    Curated sets below reference film ids in the 941-film library so options,
    recap stills and distractors all come from the same catalogue.
    Entry shapes:
@@ -2924,22 +2923,23 @@ var GAUNTLET_SONGPLOT = [
 ];
 
 var GAUNTLET_LEVELS = [
-  {roman:'I',   name:'The Still',   count:2, time:8000,
+  {roman:'I',   name:'The Still',   count:5, time:8000,
    rule:'A cropped still, widening as the clock runs. Name the film before it gives itself away.',
-   scoring:'2 questions · 8 seconds each · up to 1,000 pts · wrong answer −150'},
-  {roman:'II',  name:'The Dialogue', count:2, time:12000,
+   scoring:'5 questions · 8 seconds each · up to 1,000 pts · wrong answer −150'},
+  {roman:'II',  name:'The Dialogue', count:5, time:12000,
    rule:'A famous line with one word missing. You do not need the word — you need the film it belongs to.',
-   scoring:'2 questions · 12 seconds each · up to 1,000 pts · wrong answer −150'},
-  {roman:'III', name:'The Cast',    count:2, time:12000,
+   scoring:'5 questions · 12 seconds each · up to 1,000 pts · wrong answer −150'},
+  {roman:'III', name:'The Cast',    count:5, time:12000,
    rule:'Names will appear, one by one, supporting cast first and the lead last. Guess early for big points — greed is rewarded, waiting is safe.',
-   scoring:'2 questions · 12 seconds each · up to 1,200 pts, falling with every name · wrong answer −150'},
-  {roman:'IV',  name:'Song / Plot', count:2, time:10000,
-   rule:'One song, one plot described badly on purpose. Two different kinds of memory, back to back.',
-   scoring:'2 questions · 10 seconds each · up to 1,000 pts · wrong answer −150'},
+   scoring:'5 questions · 12 seconds each · up to 1,200 pts, falling with every name · wrong answer −150'},
+  {roman:'IV',  name:'Song / Plot', count:5, time:10000,
+   rule:'Songs and plots described badly on purpose, alternating. Two different kinds of memory, back to back.',
+   scoring:'5 questions · 10 seconds each · up to 1,000 pts · wrong answer −150'},
   {roman:'V',   name:'Deep Cut',    count:1, time:15000,
    rule:'The boss. No options. We name a star, you type one of their films. The obscure answer pays double — this is where comebacks happen.',
    scoring:'1 question · 15 seconds · 200 to 2,000 pts by rarity'}
 ];
+var GAUNTLET_TOTAL = GAUNTLET_LEVELS.reduce(function(n, L){ return n + L.count; }, 0);
 var GAUNTLET_CAST_VALUES = [1200, 950, 700, 450]; // ceiling after each name appears
 var gauntletCat = 'mixed';
 var gauntlet = {cat:'mixed', seed:'', questions:[], idx:0, score:0, streak:0,
@@ -2964,11 +2964,14 @@ $('back-btn').addEventListener('click', function(){
   renderDailyCard();
 });
 
-/* Mixed runs alternate industries within each level (one Hollywood, one
-   Bollywood); single-library runs draw both questions from that library. */
-function gauntletCats(cat, rng){
-  if(cat==='mixed') return rng()<0.5 ? ['hollywood','bollywood'] : ['bollywood','hollywood'];
-  return [cat, cat];
+/* Mixed runs alternate industries within each level (Hollywood, Bollywood,
+   Hollywood, ...); single-library runs draw every question from that library. */
+function gauntletCats(cat, rng, count){
+  var cats = [], first = rng()<0.5 ? 'hollywood' : 'bollywood';
+  for(var i=0;i<count;i++){
+    cats.push(cat==='mixed' ? (i%2===0 ? first : (first==='hollywood' ? 'bollywood' : 'hollywood')) : cat);
+  }
+  return cats;
 }
 function buildGauntlet(cat, seed){
   cat = cat || 'mixed';
@@ -2981,7 +2984,7 @@ function buildGauntlet(cat, seed){
       .map(function(m){ return m.id; });
   }
   /* Level I — stills: well-known films only, Movie Buff crop. */
-  gauntletCats(cat, rng).forEach(function(ct){
+  gauntletCats(cat, rng, GAUNTLET_LEVELS[0].count).forEach(function(ct){
     var pool = MOVIES.filter(function(m){
       return m.cat===ct && m.tier<=2 && !used[m.id];
     });
@@ -2991,7 +2994,7 @@ function buildGauntlet(cat, seed){
       focal:focalFor(movie, 'gauntlet:' + seed, questions.length)});
   });
   /* Level II — dialogue. */
-  gauntletCats(cat, rng).forEach(function(ct){
+  gauntletCats(cat, rng, GAUNTLET_LEVELS[1].count).forEach(function(ct){
     var pool = GAUNTLET_DIALOGUE.filter(function(e){
       return (e[0] ? 'bollywood' : 'hollywood')===ct && BY_ID[e[1]] && !used[e[1]];
     });
@@ -3001,7 +3004,7 @@ function buildGauntlet(cat, seed){
       missing:entry[3], options:optionsFor(BY_ID[entry[1]])});
   });
   /* Level III — cast. */
-  gauntletCats(cat, rng).forEach(function(ct){
+  gauntletCats(cat, rng, GAUNTLET_LEVELS[2].count).forEach(function(ct){
     var pool = GAUNTLET_CAST.filter(function(e){
       return (e[0] ? 'bollywood' : 'hollywood')===ct && BY_ID[e[1]] && !used[e[1]];
     });
@@ -3010,9 +3013,12 @@ function buildGauntlet(cat, seed){
     questions.push({level:2, format:'cast', movieId:entry[1], names:entry[2].slice(),
       options:optionsFor(BY_ID[entry[1]])});
   });
-  /* Level IV — one song, one plot. */
-  var spCats = gauntletCats(cat, rng);
-  var spKinds = rng()<0.5 ? ['song','plot'] : ['plot','song'];
+  /* Level IV — songs and plots, alternating. */
+  var spCats = gauntletCats(cat, rng, GAUNTLET_LEVELS[3].count);
+  var spFirst = rng()<0.5 ? 'song' : 'plot';
+  var spKinds = spCats.map(function(_, i){
+    return i%2===0 ? spFirst : (spFirst==='song' ? 'plot' : 'song');
+  });
   spCats.forEach(function(ct, i){
     var kind = spKinds[i];
     var pool = GAUNTLET_SONGPLOT.filter(function(e){
@@ -3063,16 +3069,16 @@ function startGauntlet(){
 }
 function gauntletLevelOf(idx){ return gauntlet.questions[idx].level; }
 function gauntletHud(){
-  var q = gauntlet.questions[Math.min(gauntlet.idx, 8)];
+  var q = gauntlet.questions[Math.min(gauntlet.idx, GAUNTLET_TOTAL-1)];
   var lvl = q ? q.level : 4;
   $('g-level-label').textContent = GAUNTLET_LEVELS[lvl].roman + ' / V';
-  $('g-question-label').textContent = Math.min(gauntlet.idx+1, 9) + ' / 9';
+  $('g-question-label').textContent = Math.min(gauntlet.idx+1, GAUNTLET_TOTAL) + ' / ' + GAUNTLET_TOTAL;
   $('g-score').textContent = fmt(gauntlet.score);
   var st = $('g-streak');
   st.textContent = '★ ' + gauntlet.streak;
   st.classList.toggle('cold', gauntlet.streak<2);
   var dots = $('g-dots'); dots.innerHTML = '';
-  for(var i=0;i<9;i++){
+  for(var i=0;i<GAUNTLET_TOTAL;i++){
     var s = document.createElement('span'); s.className = 'dot';
     if(gauntlet.results[i] && gauntlet.results[i].correct !== null) s.classList.add(gauntlet.results[i].correct ? 'hit' : 'miss');
     else if(i===gauntlet.idx) s.classList.add('now');
@@ -3168,7 +3174,7 @@ function gauntletQuestion(){
   if(q.format==='still'){
     $('g-still-wrap').classList.remove('hidden');
     $('g-prompt').textContent = 'Name that film.';
-    $('g-fig-caption').textContent = 'Frame ' + (gauntlet.idx+1) + ' of 9 — unidentified · 2.39:1';
+    $('g-fig-caption').textContent = 'Frame ' + (gauntlet.idx+1) + ' of ' + GAUNTLET_TOTAL + ' — unidentified · 2.39:1';
     gauntlet.focal = q.focal || [50,50];
     var img = $('g-still-img'), fb = $('g-still-fallback');
     fb.classList.add('hidden'); img.classList.remove('hidden');
@@ -3390,7 +3396,7 @@ function gauntletAnswer(picked){
   }
 
   gauntletRevealPending();
-  var last = gauntlet.idx >= 8;
+  var last = gauntlet.idx >= GAUNTLET_TOTAL-1;
   var nb = $('g-next-btn');
   nb.textContent = last ? 'See results →' :
     (gauntlet.questions[gauntlet.idx+1].level !== q.level
@@ -3416,7 +3422,7 @@ function gauntletRevealPending(){
     img.style.transition = 'transform .55s ease';
     gauntletApplyZoom(1);
     $('g-zoom-badge').classList.add('hidden');
-    $('g-fig-caption').textContent = 'Frame ' + (gauntlet.idx+1) + ' of 9 — ' +
+    $('g-fig-caption').textContent = 'Frame ' + (gauntlet.idx+1) + ' of ' + GAUNTLET_TOTAL + ' — ' +
       movie.title + ', ' + movie.year;
   }
   if(q.format!=='deepcut'){
@@ -3444,7 +3450,7 @@ function gauntletRevealPending(){
 function gauntletAdvance(){
   if(live.active) return;
   clearTimeout(gauntlet.advanceTimer);
-  if(gauntlet.idx >= 8){ endGauntlet(); return; }
+  if(gauntlet.idx >= GAUNTLET_TOTAL-1){ endGauntlet(); return; }
   var prevLevel = gauntlet.questions[gauntlet.idx].level;
   gauntlet.idx += 1;
   var nextLevel = gauntlet.questions[gauntlet.idx].level;
@@ -3462,17 +3468,17 @@ $('g-dc-form').addEventListener('submit', function(e){
   gauntletAnswer(v);
 });
 function gauntletVerdict(score, correct){
-  if(correct===9 && score>=8000) return 'Nine for nine, and fast. The Gauntlet has met its match.';
-  if(correct===9) return 'A clean sweep of all five levels. Certified across every format.';
-  if(correct>=7) return 'Seven or better through stills, lines, casts and songs. A proper all-rounder.';
-  if(correct>=5) return 'Past halfway. One format is your home turf — the others are coming for you.';
-  if(correct>=3) return 'The Gauntlet found your weak level. Everyone has one.';
+  if(correct===GAUNTLET_TOTAL && score>=35000) return 'Twenty-one for twenty-one, and fast. The Gauntlet has met its match.';
+  if(correct===GAUNTLET_TOTAL) return 'A clean sweep of all five levels. Certified across every format.';
+  if(correct>=16) return 'Sixteen or better through stills, lines, casts and songs. A proper all-rounder.';
+  if(correct>=11) return 'Past halfway. One format is your home turf — the others are coming for you.';
+  if(correct>=7) return 'The Gauntlet found your weak level. Everyone has one.';
   if(correct>=1) return 'A rough run. The formats change faster than the answers come.';
   return 'Zero. The Gauntlet wins this round — run it back, it can only go up.';
 }
 function endGauntlet(){
   show('end');
-  $('stat-correct').textContent = gauntlet.correct + '/9';
+  $('stat-correct').textContent = gauntlet.correct + '/' + GAUNTLET_TOTAL;
   $('stat-correct-label').textContent = 'Correct';
   $('stat-streak').textContent = gauntlet.bestStreak;
   $('stat-streak-label').textContent = 'Best streak';
@@ -3494,7 +3500,7 @@ function endGauntlet(){
       }).join('');
   }).join(' · ');
   state.shareText = '🎬 Still Got It? · The Gauntlet · ' + CAT_NAME[gauntlet.cat] + '\n' +
-    grouped + '\n' + gauntlet.correct + '/9 · ' + fmt(gauntlet.score) + ' pts\n' +
+    grouped + '\n' + gauntlet.correct + '/' + GAUNTLET_TOTAL + ' · ' + fmt(gauntlet.score) + ' pts\n' +
     'Five levels: still, dialogue, cast, song/plot, deep cut. Can you survive all five?';
   var pv = $('share-preview');
   pv.textContent = state.shareText;
@@ -3533,10 +3539,10 @@ function endGauntlet(){
       ' in room ' + live.code + '. ' + gauntletVerdict(gauntlet.score, gauntlet.correct);
     state.shareText = '🎬 Still Got It? · Live Room ' + live.code + ' · ' +
       CAT_NAME[gauntlet.cat] + '\n' + grouped + '\n' +
-      gauntlet.correct + '/9 · ' + fmt(gauntlet.score) + ' pts · #' + myRank +
+      gauntlet.correct + '/' + GAUNTLET_TOTAL + ' · ' + fmt(gauntlet.score) + ' pts · #' + myRank +
       ' of ' + sorted.length + '\n' +
       sorted.map(function(p){ return p.name + ' ' + fmt(liveNum(p.score)); }).join(' · ') + '\n' +
-      'Nine questions, everyone at once. Join the next room?';
+      'Twenty-one questions, everyone at once. Join the next room?';
     pv.textContent = state.shareText;
     liveRenderStandings($('live-final-standings'), 'Final standings · room ' + live.code);
     $('live-final').classList.remove('hidden');
@@ -3544,7 +3550,7 @@ function endGauntlet(){
     $('live-rematch-btn').classList.toggle('hidden', live.role !== 'host');
     $('live-lobby-btn').classList.toggle('hidden', live.role !== 'host');
     $('live-final-note').textContent = live.role === 'host'
-      ? 'Rematch deals a fresh nine to the same room. Wins carry over — ★ marks them.'
+      ? 'Rematch deals a fresh twenty-one to the same room. Wins carry over — ★ marks them.'
       : 'Waiting for the host: rematch, lobby, or the room closes. Stamp something meanwhile.';
     $('again-btn').classList.add('hidden');
     $('back-btn').innerHTML = 'Leave room';
@@ -3935,7 +3941,7 @@ function liveHostReveal(){
 function liveHostNext(){
   if(live.role !== 'host' || live.phase !== 'reveal') return;
   clearTimeout(live.advanceTimer);
-  if(live.idx >= 8){ liveHostFinal(); return; }
+  if(live.idx >= GAUNTLET_TOTAL-1){ liveHostFinal(); return; }
   var prevLevel = gauntlet.questions[live.idx].level;
   var nextIdx = live.idx + 1;
   gauntlet.idx = nextIdx;
@@ -4002,14 +4008,14 @@ function liveGuestData(msg){
   else if(msg.t === 'sync'){
     live.players = msg.players ? liveSanitizePlayers(msg.players) : live.players;
     liveBeginRun(liveSanitizeCat(msg.cat), liveNum(msg.seed),
-      Math.min(8, Math.max(0, liveNum(msg.idx))), liveNum(msg.score), liveNum(msg.correct));
+      Math.min(GAUNTLET_TOTAL-1, Math.max(0, liveNum(msg.idx))), liveNum(msg.score), liveNum(msg.correct));
   }
   else if(msg.t === 'start'){
     live.players = liveSanitizePlayers(msg.players);
     liveBeginRun(liveSanitizeCat(msg.cat), liveNum(msg.seed));
   }
   else if(msg.t === 'intro'){ liveShowIntro(Math.min(4, Math.max(0, liveNum(msg.level)))); }
-  else if(msg.t === 'question'){ live.phase = 'question'; liveScheduleQuestion(Math.min(8, Math.max(0, liveNum(msg.idx)))); }
+  else if(msg.t === 'question'){ live.phase = 'question'; liveScheduleQuestion(Math.min(GAUNTLET_TOTAL-1, Math.max(0, liveNum(msg.idx)))); }
   else if(msg.t === 'progress'){ live.players = liveSanitizePlayers(msg.players); liveRenderProgress(); }
   else if(msg.t === 'reveal'){
     live.phase = 'reveal'; live.players = liveSanitizePlayers(msg.players); liveDoReveal();
@@ -4071,7 +4077,7 @@ function liveScheduleQuestion(idx){
   var prompt = $('g-prompt');
   prompt.classList.remove('hidden');
   prompt.textContent = 'House lights down…';
-  $('g-format-label').textContent = 'Question ' + (idx + 1) + ' of 9';
+  $('g-format-label').textContent = 'Question ' + (idx + 1) + ' of ' + GAUNTLET_TOTAL;
   $('g-worth').textContent = '';
   gauntlet.idx = idx;
   gauntletHud();
@@ -4104,13 +4110,13 @@ function liveDoReveal(){
   if(!gauntlet.answered) gauntletAnswer(null); /* forced lock-in at the whistle */
   gauntletRevealPending();
   liveRenderStandings($('live-standings'),
-    'Standings · after question ' + (live.idx + 1) + ' of 9');
+    'Standings · after question ' + (live.idx + 1) + ' of ' + GAUNTLET_TOTAL);
   $('live-standings').classList.remove('hidden');
   $('live-reactions').classList.remove('hidden');
   liveRenderProgress();
   var nb = $('g-next-btn');
   if(live.role === 'host'){
-    nb.textContent = live.idx >= 8 ? 'Final standings →' :
+    nb.textContent = live.idx >= GAUNTLET_TOTAL-1 ? 'Final standings →' :
       (gauntlet.questions[live.idx + 1].level !== gauntlet.questions[live.idx].level
         ? 'Level ' + GAUNTLET_LEVELS[gauntlet.questions[live.idx].level + 1].roman + ' →'
         : 'Next →');
@@ -4240,7 +4246,7 @@ $('live-lobby-btn').addEventListener('click', liveHostToLobby);
 $('live-invite-btn').addEventListener('click', function(){
   var text = '🎬 Still Got It? Live room ' + live.code +
     ' — open the game, tap Live Rooms, and join with code ' + live.code +
-    '. The Gauntlet: nine questions, everyone at once.';
+    '. The Gauntlet: twenty-one questions, everyone at once.';
   var note = $('live-invite-note');
   function copied(){ note.textContent = 'Copied. Send it to the group chat.'; }
   if(navigator.share){
