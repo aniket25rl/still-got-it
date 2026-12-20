@@ -570,6 +570,34 @@
   .live-stamp{display:inline-block;background:var(--paper);color:var(--ink);border-left:5px solid var(--amber-dark);padding:6px 12px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;box-shadow:3px 3px 0 rgba(0,0,0,.55)}
   .live-final{margin-top:30px}
   .live-final-note{color:var(--muted);font-size:14.5px;line-height:1.55;margin:14px 0 0}
+  /* Party Mode preset */
+  #screen-live .cats-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  #screen-live .preset{border-width:1.5px;padding:14px;min-width:0;overflow-wrap:break-word}
+  #screen-live .preset[aria-pressed="true"]{box-shadow:3px 3px 0 rgba(0,0,0,.6)}
+  .live-qr-wrap{margin:18px auto 4px;text-align:center}
+  .live-qr-wrap canvas{background:var(--paper);padding:10px;width:min(248px,68vw);height:auto;image-rendering:pixelated;box-shadow:5px 5px 0 rgba(0,0,0,.55)}
+  .live-qr-caption{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:12px 0 0}
+  .live-reveal{margin-top:18px;border:1.5px solid var(--amber-dark);background:#16120c}
+  .live-reveal-head{padding:10px 14px;border-bottom:1px solid var(--line);font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:16px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+  .reveal-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line-soft);opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+  .reveal-row:last-child{border-bottom:none}
+  .reveal-row.shown{opacity:1;transform:none}
+  .reveal-row .r-name{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:19px}
+  .reveal-row .r-answer{flex:1;min-width:120px;color:var(--paper-dim);font-size:15px;overflow-wrap:anywhere}
+  .reveal-row.ok .r-answer{color:var(--green-soft)}
+  .reveal-row.no .r-answer{color:var(--red-soft)}
+  .reveal-row .r-time{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--muted)}
+  .reveal-row .r-pts{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:22px;min-width:58px;text-align:right;font-variant-numeric:tabular-nums}
+  .r-callout{background:var(--amber);color:var(--ink);padding:2px 9px 1px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-1.5deg)}
+  .r-callout.roast{background:var(--paper)}
+  .live-supers{margin-top:18px}
+  .live-supers-head{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:16px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+  .live-supers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .super-card{border:1.5px solid var(--amber-dark);background:#16120c;padding:14px;box-shadow:4px 4px 0 rgba(0,0,0,.5)}
+  .super-card .s-title{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+  .super-card .s-name{display:block;font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:22px;line-height:1.2;margin-top:6px;overflow-wrap:anywhere}
+  .super-card .s-detail{display:block;color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:4px}
+  #live-rematch-btn.party-big{flex:1 1 100%;width:100%;text-align:center;font-size:27px;font-weight:700;letter-spacing:.1em;padding:18px 20px 17px;border-width:2px}
   @media (max-width:520px){
     .live-entry-grid{grid-template-columns:1fr}
     .live-total{min-width:62px;font-size:23px}
@@ -790,14 +818,15 @@
           <span class="mode-meta">2&ndash;8 players</span>
         </div>
         <h2 class="mode-title">Live Rooms</h2>
-        <p class="mode-desc">The Gauntlet with friends: same 22 questions, same second. The host picks the library and difficulty. <b>Fastest correct</b> takes the points.</p>
+        <p class="mode-desc">The Gauntlet with friends, same second. <b>Party Mode</b> is the gathering preset: scan-to-join, 9 questions, ~4 minutes, dramatic reveals. Or run the full 22.</p>
         <div class="mode-chips">
-          <span>4-char code</span>
-          <span>Host picks difficulty</span>
-          <span>Live standings</span>
+          <span>Party: QR join</span>
+          <span>9 questions &middot; ~4 min</span>
+          <span>Superlatives</span>
         </div>
         <div class="play-row live-btns">
-          <button class="btn-primary" id="live-open-create">&#9654; Create room</button>
+          <button class="btn-primary" id="live-open-party">&#9654; Party Mode &mdash; host</button>
+          <button class="btn-ghost" id="live-open-create">Full Gauntlet room (22)</button>
           <button class="btn-ghost" id="live-open-join">Join with code</button>
         </div>
       </article>
@@ -1004,6 +1033,7 @@
       </form>
 
       <div class="g-reveal hidden" id="g-reveal" role="status" aria-live="polite"></div>
+      <div id="live-reveal" class="live-reveal hidden" aria-live="polite"></div>
       <div id="live-stamps" class="live-stamps" aria-live="polite"></div>
       <div id="live-standings" class="live-standings hidden"></div>
       <div id="live-reactions" class="live-reactions hidden">
@@ -1019,19 +1049,19 @@
 
   <!-- LIVE ROOMS -->
   <section id="screen-live" class="hidden">
-    <p class="live-kicker">Live Rooms &middot; The Gauntlet, together</p>
-    <h2 class="live-title">Same 22 questions.<br>Same second.</h2>
-    <p class="live-desc">One person hosts, everyone else joins with a 4-character code. No account, nothing to install. The host's phone runs the room, so <b>keep this tab open</b> while you play.</p>
+    <p class="live-kicker" id="live-kicker">Live Rooms &middot; The Gauntlet, together</p>
+    <h2 class="live-title" id="live-title">Same 22 questions.<br>Same second.</h2>
+    <p class="live-desc" id="live-desc">One person hosts, everyone else joins with a 4-character code. No account, nothing to install. The host's phone runs the room, so <b>keep this tab open</b> while you play.</p>
 
     <div id="live-entry">
       <div class="live-name-row">
         <label for="live-name">Your name in the room</label>
-        <input id="live-name" type="text" placeholder="e.g. Aniket" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false">
+        <input id="live-name" type="text" placeholder="Leave blank for a stage name" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false">
       </div>
       <div class="live-entry-grid">
         <div class="live-panel host-panel">
           <h3>Host a room</h3>
-          <p>You get the code, pick the library and difficulty, and pace the levels. 2&ndash;8 players.</p>
+          <p id="live-host-panel-desc">You get the code, pick the library and difficulty, and pace the levels. 2&ndash;8 players.</p>
           <button class="btn-primary" id="live-create-room-btn">Create room &rarr;</button>
         </div>
         <div class="live-panel live-join">
@@ -1049,7 +1079,11 @@
       <div class="live-code-panel">
         <div class="live-code-label" id="live-lobby-title">Your room is open</div>
         <div class="live-room-code" id="live-room-code">····</div>
-        <div class="live-code-label">Share this code &middot; friends tap Live Rooms and join</div>
+        <div class="live-code-label" id="live-code-sub">Share this code &middot; friends tap Live Rooms and join</div>
+        <div class="live-qr-wrap hidden" id="live-qr-wrap">
+          <canvas id="live-qr" width="296" height="296" role="img" aria-label="QR code to join this room"></canvas>
+          <p class="live-qr-caption" id="live-qr-caption">Point a camera here to join</p>
+        </div>
         <div class="play-row" style="justify-content:center;margin-top:16px">
           <button class="btn-ink" id="live-invite-btn">Share invite</button>
         </div>
@@ -1058,6 +1092,12 @@
 
       <div class="live-roster" id="live-roster" aria-live="polite"></div>
       <p class="live-lobby-note" id="live-lobby-note"></p>
+
+      <p class="sel-label" id="livepreset-label">Room preset</p>
+      <div class="cats cats-2" role="group" aria-labelledby="livepreset-label">
+        <button class="diff preset" data-livepreset="party" aria-pressed="false">Party Mode<small>9 questions &middot; ~4 min &middot; QR join &middot; big reveals</small></button>
+        <button class="diff preset" data-livepreset="full" aria-pressed="true">Full Gauntlet<small>22 questions &middot; ~7 min &middot; the long run</small></button>
+      </div>
 
       <p class="sel-label" id="livecat-label">Gauntlet library</p>
       <div class="cats" role="group" aria-labelledby="livecat-label">
@@ -1129,6 +1169,7 @@
       </div>
       <div class="live-final hidden" id="live-final">
         <div id="live-final-standings" class="live-standings"></div>
+        <div id="live-superlatives" class="live-supers hidden"></div>
         <div id="live-final-stamps" class="live-stamps" aria-live="polite"></div>
         <div class="live-reactions" id="live-final-reactions">
           <span class="live-reactions-label">Stamp it</span>
@@ -2951,6 +2992,18 @@ var GAUNTLET_LEVELS = [
    scoring:'2 questions · 15 seconds each · 200 to 2,000 pts by rarity'}
 ];
 var GAUNTLET_TOTAL = GAUNTLET_LEVELS.reduce(function(n, L){ return n + L.count; }, 0);
+/* Party Mode preset: the same five formats, dealt short — 2 per level and
+   a single Deep Cut boss, 9 questions in about four minutes. The full
+   22-question Gauntlet stays the default everywhere else. */
+var PARTY_COUNTS = [2, 2, 2, 2, 1];
+var PARTY_TOTAL = PARTY_COUNTS.reduce(function(n, c){ return n + c; }, 0);
+function gauntletCountsFor(preset){ return preset === 'party' ? PARTY_COUNTS : null; }
+function gauntletTotal(){
+  return gauntlet.questions && gauntlet.questions.length ? gauntlet.questions.length : GAUNTLET_TOTAL;
+}
+function gauntletLevelCount(level){
+  return gauntlet.counts ? gauntlet.counts[level] : GAUNTLET_LEVELS[level].count;
+}
 var GAUNTLET_CAST_VALUES = [1200, 950, 700, 450]; // ceiling after each name appears
 /* Gauntlet difficulty reuses the Classic tiers (DIFFS). Solo runs are always
    Movie Buff; in Live Rooms the host picks and the whole room plays it.
@@ -2968,17 +3021,19 @@ function gauntletTime(level){
 }
 function gauntletSecs(ms){ return String(Math.round(ms/500)/2); }
 function gauntletScoring(level){
-  var L = GAUNTLET_LEVELS[level], d = gauntletDiff();
+  var d = gauntletDiff(), count = gauntletLevelCount(level);
   var secs = gauntletSecs(gauntletTime(level));
   var wrong = d.wrong ? ' · wrong answer −' + fmt(d.wrong) : ' · no wrong-answer penalty';
-  if(level === 4) return L.count + ' questions · ' + secs + ' seconds each · ' +
-    fmt(200*d.mult) + ' to ' + fmt(2000*d.mult) + ' pts by rarity';
+  if(level === 4) return count + (count === 1 ? ' question' : ' questions') + ' · ' +
+    secs + ' seconds · ' + fmt(200*d.mult) + ' to ' + fmt(2000*d.mult) + ' pts by rarity';
   var top = level === 2 ? 1200 : 1000;
-  return L.count + ' questions · ' + secs + ' seconds each · up to ' +
+  return count + ' questions · ' + secs + ' seconds each · up to ' +
     fmt(top*d.mult) + ' pts' + wrong;
 }
 function gauntletRule(level){
   var L = GAUNTLET_LEVELS[level];
+  if(level === 4 && gauntletLevelCount(4) === 1)
+    return 'The boss level. No options. We name a star, you type one of their films. The obscure answer pays double — this is where comebacks happen.';
   if(level !== 0) return L.rule;
   if(gauntlet.diff === 'casual')
     return 'The full frame, famous films, and time to think. Name the film.';
@@ -2989,12 +3044,13 @@ function gauntletRule(level){
   return L.rule;
 }
 var gauntletCat = 'mixed';
-var gauntlet = {cat:'mixed', diff:'buff', seed:'', questions:[], idx:0, score:0, streak:0,
+var gauntlet = {cat:'mixed', diff:'buff', seed:'', questions:[], counts:null, idx:0, score:0, streak:0,
   bestStreak:0, correct:0, results:[], answered:false, deadline:0, duration:0,
   raf:0, advanceTimer:0, revealed:0, focal:[50,50], pending:null};
 var live = {active:false, role:null, peer:null, conns:{}, hostConn:null,
-  code:'', name:'', myId:null, players:[], cat:'mixed', diff:'buff', phase:'idle',
-  idx:-1, seed:null, joining:false, watchdog:0, advanceTimer:0, joinTimer:0};
+  code:'', name:'', myId:null, players:[], cat:'mixed', diff:'buff', preset:'full',
+  phase:'idle', idx:-1, seed:null, joining:false, watchdog:0, advanceTimer:0,
+  joinTimer:0, superlatives:null, revealTimers:[]};
 
 document.querySelectorAll('[data-gcat]').forEach(function(btn){
   btn.addEventListener('click', function(){
@@ -3020,14 +3076,19 @@ function gauntletCats(cat, rng, count){
   }
   return cats;
 }
-function buildGauntlet(cat, seed, diff){
+function buildGauntlet(cat, seed, diff, counts){
   cat = cat || 'mixed';
   diff = gauntletSanitizeDiff(diff);
+  counts = (Array.isArray(counts) && counts.length === 5)
+    ? counts.map(function(c){ return Math.min(5, Math.max(1, c | 0)); })
+    : GAUNTLET_LEVELS.map(function(L){ return L.count; });
+  var isParty = counts.join(',') === PARTY_COUNTS.join(',');
   seed = (seed==null ? Math.floor(Math.random()*8388608) : seed);
   /* Movie Buff keeps its original seed string, so existing runs deal the
-     same questions; other difficulties deal their own. */
+     same questions; other difficulties (and the Party short deal) deal
+     their own. */
   var rng = mulberry32(hashSeed('sgi:gauntlet:' + cat + ':' + seed +
-    (diff === 'buff' ? '' : ':' + diff)));
+    (diff === 'buff' ? '' : ':' + diff) + (isParty ? ':party' : '')));
   var used = {}, questions = [];
   function claim(id){ used[id] = 1; }
   function optionsFor(movie){
@@ -3035,7 +3096,7 @@ function buildGauntlet(cat, seed, diff){
       .map(function(m){ return m.id; });
   }
   /* Level I — stills: film obscurity follows the difficulty tier. */
-  gauntletCats(cat, rng, GAUNTLET_LEVELS[0].count).forEach(function(ct){
+  gauntletCats(cat, rng, counts[0]).forEach(function(ct){
     var pool = MOVIES.filter(function(m){
       return m.cat===ct && GAUNTLET_STILL_TIERS[diff].indexOf(m.tier) >= 0 && !used[m.id];
     });
@@ -3045,7 +3106,7 @@ function buildGauntlet(cat, seed, diff){
       focal:focalFor(movie, 'gauntlet:' + seed, questions.length)});
   });
   /* Level II — dialogue. */
-  gauntletCats(cat, rng, GAUNTLET_LEVELS[1].count).forEach(function(ct){
+  gauntletCats(cat, rng, counts[1]).forEach(function(ct){
     var pool = GAUNTLET_DIALOGUE.filter(function(e){
       return (e[0] ? 'bollywood' : 'hollywood')===ct && BY_ID[e[1]] && !used[e[1]];
     });
@@ -3055,7 +3116,7 @@ function buildGauntlet(cat, seed, diff){
       missing:entry[3], options:optionsFor(BY_ID[entry[1]])});
   });
   /* Level III — cast. */
-  gauntletCats(cat, rng, GAUNTLET_LEVELS[2].count).forEach(function(ct){
+  gauntletCats(cat, rng, counts[2]).forEach(function(ct){
     var pool = GAUNTLET_CAST.filter(function(e){
       return (e[0] ? 'bollywood' : 'hollywood')===ct && BY_ID[e[1]] && !used[e[1]];
     });
@@ -3065,7 +3126,7 @@ function buildGauntlet(cat, seed, diff){
       options:optionsFor(BY_ID[entry[1]])});
   });
   /* Level IV — songs and plots, alternating. */
-  var spCats = gauntletCats(cat, rng, GAUNTLET_LEVELS[3].count);
+  var spCats = gauntletCats(cat, rng, counts[3]);
   var spFirst = rng()<0.5 ? 'song' : 'plot';
   var spKinds = spCats.map(function(_, i){
     return i%2===0 ? spFirst : (spFirst==='song' ? 'plot' : 'song');
@@ -3084,7 +3145,7 @@ function buildGauntlet(cat, seed, diff){
      from each industry; single-library runs draw both from that library.
      The two stars are always different. */
   var dcUsed = {};
-  gauntletCats(cat, rng, GAUNTLET_LEVELS[4].count).forEach(function(ct){
+  gauntletCats(cat, rng, counts[4]).forEach(function(ct){
     var dcPool = DEEP_CUT.filter(function(p){
       if(dcUsed[p.name]) return false;
       var isBollywood = GAUNTLET_BOLLYWOOD_STARS.indexOf(p.name) >= 0;
@@ -3094,17 +3155,18 @@ function buildGauntlet(cat, seed, diff){
     dcUsed[prompt.name] = 1;
     questions.push({level:4, format:'deepcut', prompt:prompt});
   });
-  return {cat:cat, diff:diff, seed:seed, questions:questions};
+  return {cat:cat, diff:diff, seed:seed, questions:questions, counts:counts};
 }
 var GAUNTLET_BOLLYWOOD_STARS = ['Shah Rukh Khan','Aamir Khan','Salman Khan',
   'Amitabh Bachchan','Deepika Padukone','Ranbir Kapoor','Hrithik Roshan','Akshay Kumar'];
 
-function setupGauntletRun(cat, seed, diff){
-  var run = buildGauntlet(cat, seed, diff);
+function setupGauntletRun(cat, seed, diff, counts){
+  var run = buildGauntlet(cat, seed, diff, counts);
   gauntlet.cat = run.cat;
   gauntlet.diff = run.diff;
   gauntlet.seed = run.seed;
   gauntlet.questions = run.questions;
+  gauntlet.counts = run.counts;
   gauntlet.idx = 0; gauntlet.score = 0; gauntlet.streak = 0;
   gauntlet.bestStreak = 0; gauntlet.correct = 0; gauntlet.results = [];
   gauntlet.answered = false; gauntlet.pending = null;
@@ -3127,16 +3189,16 @@ function startGauntlet(){
 }
 function gauntletLevelOf(idx){ return gauntlet.questions[idx].level; }
 function gauntletHud(){
-  var q = gauntlet.questions[Math.min(gauntlet.idx, GAUNTLET_TOTAL-1)];
+  var q = gauntlet.questions[Math.min(gauntlet.idx, gauntletTotal()-1)];
   var lvl = q ? q.level : 4;
   $('g-level-label').textContent = GAUNTLET_LEVELS[lvl].roman + ' / V';
-  $('g-question-label').textContent = Math.min(gauntlet.idx+1, GAUNTLET_TOTAL) + ' / ' + GAUNTLET_TOTAL;
+  $('g-question-label').textContent = Math.min(gauntlet.idx+1, gauntletTotal()) + ' / ' + gauntletTotal();
   $('g-score').textContent = fmt(gauntlet.score);
   var st = $('g-streak');
   st.textContent = '★ ' + gauntlet.streak;
   st.classList.toggle('cold', gauntlet.streak<2);
   var dots = $('g-dots'); dots.innerHTML = '';
-  for(var i=0;i<GAUNTLET_TOTAL;i++){
+  for(var i=0;i<gauntletTotal();i++){
     var s = document.createElement('span'); s.className = 'dot';
     if(gauntlet.results[i] && gauntlet.results[i].correct !== null) s.classList.add(gauntlet.results[i].correct ? 'hit' : 'miss');
     else if(i===gauntlet.idx) s.classList.add('now');
@@ -3235,7 +3297,7 @@ function gauntletQuestion(){
   if(q.format==='still'){
     $('g-still-wrap').classList.remove('hidden');
     $('g-prompt').textContent = 'Name that film.';
-    $('g-fig-caption').textContent = 'Frame ' + (gauntlet.idx+1) + ' of ' + GAUNTLET_TOTAL + ' — unidentified · 2.39:1';
+    $('g-fig-caption').textContent = 'Frame ' + (gauntlet.idx+1) + ' of ' + gauntletTotal() + ' — unidentified · 2.39:1';
     gauntlet.focal = q.focal || [50,50];
     var img = $('g-still-img'), fb = $('g-still-fallback');
     fb.classList.add('hidden'); img.classList.remove('hidden');
@@ -3386,6 +3448,10 @@ function gauntletAnswer(picked){
   var points = 0, streakBonus = 0, correct = false, note = '', headline = '';
   var result = {level:q.level, format:q.format, movieId:q.movieId || null,
     correct:false, points:0, tier:null, promptName:null, matched:null, answer:'',
+    ms:Math.min(gauntlet.duration,
+      Math.max(0, gauntlet.duration - Math.max(0, gauntlet.deadline - performance.now()))),
+    answerLabel:(q.format==='deepcut' ? (picked || '')
+      : (picked && BY_ID[picked] ? BY_ID[picked].title : '')),
     img:(q.format==='still' && q.movieId)
       ? stillSrc(BY_ID[q.movieId], 'gauntlet:' + gauntlet.seed, gauntlet.idx) : null};
 
@@ -3471,7 +3537,7 @@ function gauntletAnswer(picked){
   }
 
   gauntletRevealPending();
-  var last = gauntlet.idx >= GAUNTLET_TOTAL-1;
+  var last = gauntlet.idx >= gauntletTotal()-1;
   var nb = $('g-next-btn');
   nb.textContent = last ? 'See results →' :
     (gauntlet.questions[gauntlet.idx+1].level !== q.level
@@ -3498,7 +3564,7 @@ function gauntletRevealPending(){
     img.style.filter = '';
     gauntletApplyZoom(1);
     $('g-zoom-badge').classList.add('hidden');
-    $('g-fig-caption').textContent = 'Frame ' + (gauntlet.idx+1) + ' of ' + GAUNTLET_TOTAL + ' — ' +
+    $('g-fig-caption').textContent = 'Frame ' + (gauntlet.idx+1) + ' of ' + gauntletTotal() + ' — ' +
       movie.title + ', ' + movie.year;
   }
   if(q.format!=='deepcut'){
@@ -3528,7 +3594,7 @@ function gauntletRevealPending(){
 function gauntletAdvance(){
   if(live.active) return;
   clearTimeout(gauntlet.advanceTimer);
-  if(gauntlet.idx >= GAUNTLET_TOTAL-1){ endGauntlet(); return; }
+  if(gauntlet.idx >= gauntletTotal()-1){ endGauntlet(); return; }
   var prevLevel = gauntlet.questions[gauntlet.idx].level;
   gauntlet.idx += 1;
   var nextLevel = gauntlet.questions[gauntlet.idx].level;
@@ -3546,8 +3612,17 @@ $('g-dc-form').addEventListener('submit', function(e){
   gauntletAnswer(v);
 });
 function gauntletVerdict(score, correct){
-  if(correct===GAUNTLET_TOTAL && score>=35000) return 'Twenty-two for twenty-two, and fast. The Gauntlet has met its match.';
-  if(correct===GAUNTLET_TOTAL) return 'A clean sweep of all five levels. Certified across every format.';
+  var total = gauntletTotal();
+  if(total === PARTY_TOTAL){
+    if(correct===total) return 'Nine for nine. The room has a new champion — defend the crown in the rematch.';
+    if(correct>=7) return 'Seven or better in a sprint. Proper party form.';
+    if(correct>=5) return 'Past halfway. One format is your home turf — the others are coming for you.';
+    if(correct>=3) return 'The short run found your weak level. Rematch fixes everything.';
+    if(correct>=1) return 'A rough sprint. Four minutes, run it back.';
+    return 'Zero. The room will never let this go — rematch, immediately.';
+  }
+  if(correct===total && score>=35000) return 'Twenty-two for twenty-two, and fast. The Gauntlet has met its match.';
+  if(correct===total) return 'A clean sweep of all five levels. Certified across every format.';
   if(correct>=16) return 'Sixteen or better through stills, lines, casts and songs. A proper all-rounder.';
   if(correct>=11) return 'Past halfway. One format is your home turf — the others are coming for you.';
   if(correct>=7) return 'The Gauntlet found your weak level. Everyone has one.';
@@ -3556,7 +3631,7 @@ function gauntletVerdict(score, correct){
 }
 function endGauntlet(){
   show('end');
-  $('stat-correct').textContent = gauntlet.correct + '/' + GAUNTLET_TOTAL;
+  $('stat-correct').textContent = gauntlet.correct + '/' + gauntletTotal();
   $('stat-correct-label').textContent = 'Correct';
   $('stat-streak').textContent = gauntlet.bestStreak;
   $('stat-streak-label').textContent = 'Best streak';
@@ -3579,7 +3654,7 @@ function endGauntlet(){
   }).join(' · ');
   state.shareText = '🎬 Still Got It? · The Gauntlet · ' + CAT_NAME[gauntlet.cat] +
     ' · ' + gauntletDiff().name + '\n' +
-    grouped + '\n' + gauntlet.correct + '/' + GAUNTLET_TOTAL + ' · ' + fmt(gauntlet.score) + ' pts\n' +
+    grouped + '\n' + gauntlet.correct + '/' + gauntletTotal() + ' · ' + fmt(gauntlet.score) + ' pts\n' +
     'Five levels: still, dialogue, cast, song/plot, deep cut. Can you survive all five?';
   var pv = $('share-preview');
   pv.textContent = state.shareText;
@@ -3616,24 +3691,35 @@ function endGauntlet(){
     var myRank = sorted.map(function(p){ return p.id; }).indexOf(live.myId) + 1;
     $('verdict').textContent = 'You finished #' + myRank + ' of ' + sorted.length +
       ' in room ' + live.code + '. ' + gauntletVerdict(gauntlet.score, gauntlet.correct);
-    state.shareText = '🎬 Still Got It? · Live Room ' + live.code + ' · ' +
+    var isParty = live.preset === 'party';
+    state.shareText = '🎬 Still Got It? · ' + (isParty ? 'Party Mode' : 'Live Room') +
+      ' ' + live.code + ' · ' +
       CAT_NAME[gauntlet.cat] + ' · ' + gauntletDiff().name + '\n' + grouped + '\n' +
-      gauntlet.correct + '/' + GAUNTLET_TOTAL + ' · ' + fmt(gauntlet.score) + ' pts · #' + myRank +
+      gauntlet.correct + '/' + gauntletTotal() + ' · ' + fmt(gauntlet.score) + ' pts · #' + myRank +
       ' of ' + sorted.length + '\n' +
       sorted.map(function(p){ return p.name + ' ' + fmt(liveNum(p.score)); }).join(' · ') + '\n' +
-      'Twenty-two questions, everyone at once. Join the next room?';
+      (isParty ? 'Nine questions, four minutes, everyone shouting. Join the next room?'
+               : 'Twenty-two questions, everyone at once. Join the next room?');
     pv.textContent = state.shareText;
     liveRenderStandings($('live-final-standings'), 'Final standings · room ' + live.code);
+    liveRenderSuperlatives();
     $('live-final').classList.remove('hidden');
     $('live-final-stamps').innerHTML = '';
-    $('live-rematch-btn').classList.toggle('hidden', live.role !== 'host');
+    var rematchBtn = $('live-rematch-btn');
+    rematchBtn.classList.toggle('hidden', live.role !== 'host');
+    rematchBtn.classList.toggle('party-big', isParty);
+    rematchBtn.innerHTML = isParty ? '&#9654; Rematch &mdash; same room, 9 more'
+                                   : 'Rematch &mdash; same room &rarr;';
     $('live-lobby-btn').classList.toggle('hidden', live.role !== 'host');
     $('live-final-note').textContent = live.role === 'host'
-      ? 'Rematch deals a fresh twenty-two to the same room. Wins carry over — ★ marks them.'
+      ? (isParty
+          ? 'One tap, fresh nine, same room. Wins carry over — ★ marks tonight\'s champion.'
+          : 'Rematch deals a fresh twenty-two to the same room. Wins carry over — ★ marks them.')
       : 'Waiting for the host: rematch, lobby, or the room closes. Stamp something meanwhile.';
     $('again-btn').classList.add('hidden');
     $('back-btn').innerHTML = 'Leave room';
   } else {
+    $('live-superlatives').classList.add('hidden');
     $('live-final').classList.add('hidden');
     $('again-btn').classList.remove('hidden');
     $('back-btn').innerHTML = '&larr; Back to menu';
@@ -3677,9 +3763,76 @@ function liveCode(){
   return out;
 }
 function livePeerId(code){ return 'stillgotit-live-' + code.toLowerCase(); }
+var LIVE_STAGE_NAMES = ['Popcorn Bandit','Interval Hero','Balcony Royalty',
+  'Reel Trouble','Cue Mark','Matinee Menace','Subtitle Sage','Credits Roller',
+  'Front Row Fred','Aisle Seat Ana','Trailer Trash','Premiere Pest',
+  'Usher With Answers','Second Show Sam','No Interval Nina','Climax Chaser'];
+function liveFunName(){
+  return LIVE_STAGE_NAMES[Math.floor(Math.random()*LIVE_STAGE_NAMES.length)];
+}
 function liveName(){
   var v = ($('live-name').value || '').trim().replace(/\s+/g, ' ').slice(0, 16);
-  return v || 'Player';
+  if(!v){
+    /* Blank name = stage name, so joining is one tap. Shown in the box
+       so they know who they are in the roster. */
+    v = liveFunName();
+    $('live-name').value = v;
+  }
+  return v;
+}
+function liveSanitizePreset(preset){ return preset === 'party' ? 'party' : 'full'; }
+function liveTotal(){ return live.preset === 'party' ? PARTY_TOTAL : GAUNTLET_TOTAL; }
+var liveQrLoading = null;
+function liveLoadQr(cb){
+  if(window.qrcode){ cb(null); return; }
+  if(liveQrLoading){ liveQrLoading.push(cb); return; }
+  liveQrLoading = [cb];
+  var sc = document.createElement('script');
+  sc.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+  sc.onload = function(){
+    var q = liveQrLoading; liveQrLoading = null;
+    q.forEach(function(f){ f(window.qrcode ? null : new Error('load')); });
+  };
+  sc.onerror = function(){
+    var q = liveQrLoading; liveQrLoading = null;
+    q.forEach(function(f){ f(new Error('load')); });
+  };
+  document.head.appendChild(sc);
+}
+function liveJoinUrl(){
+  /* The game's public home (GitHub Pages). Encoding the current page
+     address would break inside embedded frames, where the URL is not
+     the shareable one; guests scanning this land on the join panel. */
+  return 'https://aniket25rl.github.io/still-got-it/?room=' + live.code;
+}
+function liveRenderQr(){
+  var wrap = $('live-qr-wrap');
+  var showQr = live.active && live.role === 'host' && live.preset === 'party' &&
+    live.phase === 'lobby' && !!live.code;
+  wrap.classList.toggle('hidden', !showQr);
+  if(!showQr) return;
+  $('live-qr-caption').textContent = 'Point a camera here — joins room ' + live.code;
+  var code = live.code;
+  liveLoadQr(function(err){
+    if(err || !live.active || live.code !== code || live.preset !== 'party'){
+      if(err) wrap.classList.add('hidden'); /* code entry still works */
+      return;
+    }
+    try{
+      var qr = window.qrcode(0, 'M');
+      qr.addData(liveJoinUrl());
+      qr.make();
+      var n = qr.getModuleCount(), cell = 8, margin = 16;
+      var size = n*cell + margin*2, canvas = $('live-qr');
+      canvas.width = size; canvas.height = size;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#f4ead6'; ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = '#171310';
+      for(var r = 0; r < n; r++)
+        for(var c = 0; c < n; c++)
+          if(qr.isDark(r, c)) ctx.fillRect(margin + c*cell, margin + r*cell, cell, cell);
+    }catch(e){ wrap.classList.add('hidden'); }
+  });
 }
 function liveMsg(text, isError){
   var el = $('live-msg');
@@ -3690,9 +3843,25 @@ function liveShowEntry(){
   $('live-entry').classList.remove('hidden');
   $('live-lobby').classList.add('hidden');
 }
-function liveOpenScreen(focusJoin){
+function liveRenderEntry(){
+  var party = live.preset === 'party';
+  $('live-kicker').textContent = party
+    ? 'Live Rooms · Party Mode' : 'Live Rooms · The Gauntlet, together';
+  $('live-title').innerHTML = party
+    ? 'Nine questions.<br>Four minutes.' : 'Same 22 questions.<br>Same second.';
+  $('live-desc').innerHTML = party
+    ? 'Host, show the QR code, everyone scans and they are in — no codes to type, name optional. Short run, answers revealed one by one, superlatives at the end. <b>Keep this tab open</b> while you play.'
+    : 'One person hosts, everyone else joins with a 4-character code. No account, nothing to install. The host\'s phone runs the room, so <b>keep this tab open</b> while you play.';
+  $('live-host-panel-desc').textContent = party
+    ? 'Party Mode: QR join, 9 questions, dramatic reveals, big rematch. 2–8 players. You can switch to the full 22 in the lobby.'
+    : 'You get the code, pick the library and difficulty, and pace the levels. 2–8 players. Party Mode is one tap away in the lobby.';
+  $('live-create-room-btn').innerHTML = party
+    ? 'Create Party room &rarr;' : 'Create room &rarr;';
+}
+function liveOpenScreen(focusJoin, preset){
+  if(preset && !live.active) live.preset = liveSanitizePreset(preset);
   show('live');
-  if(!live.active) liveShowEntry();
+  if(!live.active){ liveShowEntry(); liveRenderEntry(); }
   else liveRenderLobby();
   setTimeout(function(){
     try{ (focusJoin ? $('live-join-code') : $('live-name')).focus(); }catch(e){}
@@ -3706,12 +3875,15 @@ function liveSortedPlayers(){
     return b.score - a.score || b.correct - a.correct || a.name.localeCompare(b.name);
   });
 }
-function livePublicPlayers(){
+function livePublicPlayers(includeAnswers){
   return live.players.map(function(p){
     return {id:p.id, name:p.name, host:!!p.host, connected:!!p.connected,
       score:p.score, correct:p.correct, wins:p.wins,
       lastPoints:p.lastPoints || 0, lastCorrect:!!p.lastCorrect,
-      answered:!!p.answered, pending:!!p.pending};
+      answered:!!p.answered, pending:!!p.pending,
+      /* Answers stay off the wire until the reveal — blind lock-in. */
+      lastAnswer:includeAnswers ? String(p.lastAnswer || '').slice(0, 60) : '',
+      lastMs:includeAnswers ? liveNum(p.lastMs) : 0};
   });
 }
 /* Everything arriving over the wire is untrusted: a crafted host (or
@@ -3726,7 +3898,9 @@ function liveSanitizePlayers(list){
       host:!!p.host, connected:!!p.connected,
       score:liveNum(p.score), correct:liveNum(p.correct), wins:liveNum(p.wins),
       lastPoints:liveNum(p.lastPoints), lastCorrect:!!p.lastCorrect,
-      answered:!!p.answered, pending:!!p.pending};
+      answered:!!p.answered, pending:!!p.pending,
+      lastAnswer:String(p.lastAnswer || '').slice(0, 60),
+      lastMs:Math.min(60000, Math.max(0, liveNum(p.lastMs)))};
   });
 }
 function liveSanitizeCat(cat){
@@ -3752,7 +3926,14 @@ function liveRenderLobby(){
   $('live-entry').classList.add('hidden');
   $('live-lobby').classList.remove('hidden');
   $('live-room-code').textContent = live.code;
-  $('live-lobby-title').textContent = live.role === 'host' ? 'Your room is open' : 'You are in the room';
+  var party = live.preset === 'party';
+  $('live-lobby-title').textContent = live.role === 'host'
+    ? (party ? 'Party Mode — your room is open' : 'Your room is open')
+    : (party ? 'Party Mode — you are in' : 'You are in the room');
+  $('live-code-sub').textContent = party && live.role === 'host'
+    ? 'Scan the QR, or join with this code'
+    : 'Share this code · friends tap Live Rooms and join';
+  liveRenderQr();
   var list = $('live-roster'); list.innerHTML = '';
   live.players.forEach(function(p, i){
     var row = document.createElement('div');
@@ -3769,9 +3950,19 @@ function liveRenderLobby(){
   var connected = live.players.filter(function(p){ return p.connected; }).length;
   $('live-lobby-note').textContent = live.phase === 'lobby'
     ? connected + ' of ' + LIVE_MAX + ' seats filled. ' + (live.role === 'host'
-        ? (connected < 2 ? 'Share the code — or start solo to test the room.' : 'Start when everyone is in.')
+        ? (connected < 2
+            ? (party ? 'Show the QR around — or start solo to test the room.'
+                     : 'Share the code — or start solo to test the room.')
+            : (party ? 'Start when everyone is in. Nine questions, then rematch.'
+                     : 'Start when everyone is in.'))
         : 'Waiting for the host to start.')
     : 'A game is in progress. You will join at the next question — your seat is saved.';
+  $('livepreset-label').textContent = live.role === 'host'
+    ? 'Room preset — you pick for the room' : 'Room preset — host picks';
+  document.querySelectorAll('[data-livepreset]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.dataset.livepreset === live.preset ? 'true' : 'false');
+    b.disabled = live.role !== 'host' || live.phase !== 'lobby';
+  });
   document.querySelectorAll('[data-livecat]').forEach(function(b){
     b.setAttribute('aria-pressed', b.dataset.livecat === live.cat ? 'true' : 'false');
     b.disabled = live.role !== 'host' || live.phase !== 'lobby';
@@ -3785,7 +3976,8 @@ function liveRenderLobby(){
   var startBtn = $('live-start-btn');
   startBtn.classList.toggle('hidden', live.role !== 'host');
   startBtn.disabled = live.phase !== 'lobby';
-  startBtn.innerHTML = connected < 2 ? 'Start solo test &rarr;' : 'Start the Gauntlet &rarr;';
+  startBtn.innerHTML = connected < 2 ? 'Start solo test &rarr;'
+    : (party ? 'Start Party Mode &rarr;' : 'Start the Gauntlet &rarr;');
 }
 
 /* ----- create / join ----- */
@@ -3812,8 +4004,10 @@ function liveTryCreate(name, attempt){
     live.active = true; live.role = 'host'; live.peer = peer; live.code = code;
     live.name = name; live.myId = 'host'; live.cat = gauntletCat;
     live.diff = liveSanitizeDiff(state.difficulty); live.phase = 'lobby';
+    live.superlatives = null;
     live.players = [{id:'host', name:name, host:true, connected:true, score:0,
-      correct:0, wins:0, lastPoints:0, lastCorrect:false, answered:false, pending:false}];
+      correct:0, wins:0, lastPoints:0, lastCorrect:false, answered:false,
+      pending:false, lastAnswer:'', lastMs:0, stats:null}];
     live.conns = {};
     liveMsg('');
     liveRenderLobby();
@@ -3890,7 +4084,7 @@ function liveHostGuestGone(id){
   delete live.conns[id];
   if(p && p.connected){
     p.connected = false; p.pending = false;
-    liveBroadcast({t:'roster', players:livePublicPlayers(), cat:live.cat, diff:live.diff, phase:live.phase});
+    liveBroadcast({t:'roster', players:livePublicPlayers(), cat:live.cat, diff:live.diff, preset:live.preset, phase:live.phase});
     liveRenderLobby();
     liveRenderProgress();
     liveHostMaybeReveal();
@@ -3908,7 +4102,7 @@ function liveUniqueName(name){
 function liveHostData(conn, msg){
   if(!msg || !msg.t) return;
   if(msg.t === 'hello'){
-    var name = String(msg.name || 'Player').trim().replace(/\s+/g, ' ').slice(0, 16) || 'Player';
+    var name = String(msg.name || '').trim().replace(/\s+/g, ' ').slice(0, 16) || liveFunName();
     /* Rejoin: a disconnected seat with the same name gets its score back. */
     var existing = live.players.filter(function(p){
       return !p.host && !p.connected && p.name.toLowerCase() === name.toLowerCase();
@@ -3924,7 +4118,7 @@ function liveHostData(conn, msg){
       }
       player = {id:conn.peer, name:liveUniqueName(name), host:false, connected:true,
         score:0, correct:0, wins:0, lastPoints:0, lastCorrect:false,
-        answered:false, pending:false};
+        answered:false, pending:false, lastAnswer:'', lastMs:0, stats:null};
       live.players.push(player);
     }
     live.conns[conn.peer] = conn;
@@ -3933,9 +4127,10 @@ function liveHostData(conn, msg){
     if(inGame) player.answered = true; /* sits out the current question */
     try{
       conn.send({t:'welcome', yourId:player.id, name:player.name, code:live.code,
-        cat:live.cat, diff:live.diff, phase:live.phase, players:livePublicPlayers()});
+        cat:live.cat, diff:live.diff, preset:live.preset, phase:live.phase,
+        players:livePublicPlayers()});
     }catch(e){}
-    liveBroadcast({t:'roster', players:livePublicPlayers(), cat:live.cat, diff:live.diff, phase:live.phase});
+    liveBroadcast({t:'roster', players:livePublicPlayers(), cat:live.cat, diff:live.diff, preset:live.preset, phase:live.phase});
     liveRenderLobby();
     liveRenderProgress();
     return;
@@ -3953,12 +4148,15 @@ function liveHostStart(){
   if(live.role !== 'host' || (live.phase !== 'lobby' && live.phase !== 'final')) return;
   var seed = Math.floor(Math.random() * 8388608);
   live.seed = seed; live.phase = 'intro'; live.idx = 0;
+  live.superlatives = null;
   live.players.forEach(function(p){
     p.score = 0; p.correct = 0; p.lastPoints = 0; p.lastCorrect = false;
-    p.answered = false; p.pending = false;
+    p.answered = false; p.pending = false; p.lastAnswer = ''; p.lastMs = 0;
+    liveResetStats(p);
   });
-  liveBroadcast({t:'start', cat:live.cat, diff:live.diff, seed:seed, players:livePublicPlayers()});
-  liveBeginRun(live.cat, seed, live.diff);
+  liveBroadcast({t:'start', cat:live.cat, diff:live.diff, preset:live.preset,
+    seed:seed, players:livePublicPlayers()});
+  liveBeginRun(live.cat, seed, live.diff, live.preset);
   liveBroadcast({t:'intro', level:0});
   liveShowIntro(0);
 }
@@ -3969,8 +4167,9 @@ function liveHostActivatePending(idx){
       var conn = live.conns[p.id];
       if(conn && conn.open){
         try{
-          conn.send({t:'sync', cat:live.cat, diff:live.diff, seed:live.seed, idx:idx,
-            score:p.score, correct:p.correct, players:livePublicPlayers()});
+          conn.send({t:'sync', cat:live.cat, diff:live.diff, preset:live.preset,
+            seed:live.seed, idx:idx, score:p.score, correct:p.correct,
+            players:livePublicPlayers()});
         }catch(e){}
       }
     }
@@ -3996,6 +4195,38 @@ function liveHostQuestion(idx){
     if(live.phase === 'question' && live.idx === idx) liveHostReveal();
   }, dur + LIVE_DELAY + 3000);
 }
+function liveResetStats(p){
+  p.stats = {fastCorrectMs:null, slowCorrectMs:null, wrong:0, wrongMs:0,
+    holly:0, bolly:0, timeouts:0};
+}
+function liveQuestionCat(idx){
+  var q = gauntlet.questions[idx];
+  if(!q) return 'hollywood';
+  if(q.movieId && BY_ID[q.movieId]) return BY_ID[q.movieId].cat;
+  return GAUNTLET_BOLLYWOOD_STARS.indexOf(q.prompt.name) >= 0
+    ? 'bollywood' : 'hollywood';
+}
+/* Host-side bookkeeping for reveals and superlatives. A blank answer is
+   a timeout, not a confident wrong guess. */
+function liveRecordAnswer(p, idx, correct, answerLabel, ms){
+  if(!p.stats) liveResetStats(p);
+  var dur = gauntletTime(gauntlet.questions[idx].level);
+  ms = Math.min(dur, Math.max(0, liveNum(ms)));
+  p.lastAnswer = String(answerLabel || '').slice(0, 60);
+  p.lastMs = ms;
+  if(correct){
+    if(p.stats.fastCorrectMs === null || ms < p.stats.fastCorrectMs)
+      p.stats.fastCorrectMs = ms;
+    if(p.stats.slowCorrectMs === null || ms > p.stats.slowCorrectMs)
+      p.stats.slowCorrectMs = ms;
+    if(liveQuestionCat(idx) === 'bollywood') p.stats.bolly += 1;
+    else p.stats.holly += 1;
+  } else if(p.lastAnswer){
+    p.stats.wrong += 1; p.stats.wrongMs += ms;
+  } else {
+    p.stats.timeouts += 1;
+  }
+}
 function liveHostAnswer(p, msg){
   if(live.phase !== 'question' || msg.idx !== live.idx || p.answered) return;
   p.answered = true;
@@ -4003,6 +4234,7 @@ function liveHostAnswer(p, msg){
   p.lastCorrect = !!msg.correct;
   p.score = msg.score | 0;
   p.correct = msg.correctCount | 0;
+  liveRecordAnswer(p, live.idx, !!msg.correct, msg.answer, msg.ms);
   liveBroadcast({t:'progress', players:livePublicPlayers()});
   liveRenderProgress();
   liveHostMaybeReveal();
@@ -4022,15 +4254,20 @@ function liveHostReveal(){
   live.phase = 'reveal';
   clearTimeout(live.watchdog);
   live.players.forEach(function(p){
-    if(!p.answered){ p.lastPoints = 0; p.lastCorrect = false; }
+    if(!p.answered){
+      p.lastPoints = 0; p.lastCorrect = false;
+      if(p.connected && !p.pending)
+        liveRecordAnswer(p, live.idx, false, '',
+          gauntletTime(gauntlet.questions[live.idx].level));
+    }
   });
-  liveBroadcast({t:'reveal', idx:live.idx, players:livePublicPlayers()});
+  liveBroadcast({t:'reveal', idx:live.idx, players:livePublicPlayers(true)});
   liveDoReveal();
 }
 function liveHostNext(){
   if(live.role !== 'host' || live.phase !== 'reveal') return;
   clearTimeout(live.advanceTimer);
-  if(live.idx >= GAUNTLET_TOTAL-1){ liveHostFinal(); return; }
+  if(live.idx >= gauntletTotal()-1){ liveHostFinal(); return; }
   var prevLevel = gauntlet.questions[live.idx].level;
   var nextIdx = live.idx + 1;
   gauntlet.idx = nextIdx;
@@ -4051,17 +4288,21 @@ function liveHostFinal(){
   live.players.forEach(function(p){
     if(!p.pending && p.score === top) p.wins += 1;
   });
-  liveBroadcast({t:'final', players:livePublicPlayers()});
+  live.superlatives = live.preset === 'party' ? liveComputeSuperlatives() : null;
+  liveBroadcast({t:'final', players:livePublicPlayers(true),
+    superlatives:live.superlatives});
   liveDoFinal();
 }
 function liveHostToLobby(){
   if(live.role !== 'host') return;
   live.phase = 'lobby';
+  live.superlatives = null;
   live.players.forEach(function(p){
     p.score = 0; p.correct = 0; p.lastPoints = 0; p.lastCorrect = false;
     p.answered = false; p.pending = false;
   });
-  liveBroadcast({t:'lobby', players:livePublicPlayers(), cat:live.cat, diff:live.diff});
+  liveBroadcast({t:'lobby', players:livePublicPlayers(), cat:live.cat,
+    diff:live.diff, preset:live.preset});
   show('live');
   liveRenderLobby();
 }
@@ -4082,6 +4323,7 @@ function liveGuestData(msg){
     live.active = true; live.joining = false;
     live.myId = String(msg.yourId || ''); live.name = String(msg.name || 'Player').slice(0, 24);
     live.cat = liveSanitizeCat(msg.cat); live.diff = liveSanitizeDiff(msg.diff);
+    live.preset = liveSanitizePreset(msg.preset);
     live.phase = msg.phase; live.players = liveSanitizePlayers(msg.players);
     liveMsg('');
     show('live');
@@ -4092,37 +4334,46 @@ function liveGuestData(msg){
   if(msg.t === 'roster'){
     live.players = liveSanitizePlayers(msg.players); live.cat = liveSanitizeCat(msg.cat);
     if(msg.diff) live.diff = liveSanitizeDiff(msg.diff);
+    if(msg.preset) live.preset = liveSanitizePreset(msg.preset);
     if(msg.phase && live.phase === 'lobby') live.phase = msg.phase;
     liveRenderLobby(); liveRenderProgress();
   }
   else if(msg.t === 'settings'){
     live.cat = liveSanitizeCat(msg.cat);
     if(msg.diff) live.diff = liveSanitizeDiff(msg.diff);
+    if(msg.preset) live.preset = liveSanitizePreset(msg.preset);
     liveRenderLobby();
   }
   else if(msg.t === 'sync'){
     live.players = msg.players ? liveSanitizePlayers(msg.players) : live.players;
     live.diff = liveSanitizeDiff(msg.diff);
-    liveBeginRun(liveSanitizeCat(msg.cat), liveNum(msg.seed), live.diff,
-      Math.min(GAUNTLET_TOTAL-1, Math.max(0, liveNum(msg.idx))), liveNum(msg.score), liveNum(msg.correct));
+    live.preset = liveSanitizePreset(msg.preset);
+    liveBeginRun(liveSanitizeCat(msg.cat), liveNum(msg.seed), live.diff, live.preset,
+      Math.min(liveTotal()-1, Math.max(0, liveNum(msg.idx))), liveNum(msg.score), liveNum(msg.correct));
   }
   else if(msg.t === 'start'){
     live.players = liveSanitizePlayers(msg.players);
     live.diff = liveSanitizeDiff(msg.diff);
-    liveBeginRun(liveSanitizeCat(msg.cat), liveNum(msg.seed), live.diff);
+    live.preset = liveSanitizePreset(msg.preset);
+    live.superlatives = null;
+    liveBeginRun(liveSanitizeCat(msg.cat), liveNum(msg.seed), live.diff, live.preset);
   }
   else if(msg.t === 'intro'){ liveShowIntro(Math.min(4, Math.max(0, liveNum(msg.level)))); }
-  else if(msg.t === 'question'){ live.phase = 'question'; liveScheduleQuestion(Math.min(GAUNTLET_TOTAL-1, Math.max(0, liveNum(msg.idx)))); }
+  else if(msg.t === 'question'){ live.phase = 'question'; liveScheduleQuestion(Math.min(liveTotal()-1, Math.max(0, liveNum(msg.idx)))); }
   else if(msg.t === 'progress'){ live.players = liveSanitizePlayers(msg.players); liveRenderProgress(); }
   else if(msg.t === 'reveal'){
     live.phase = 'reveal'; live.players = liveSanitizePlayers(msg.players); liveDoReveal();
   }
   else if(msg.t === 'final'){
-    live.phase = 'final'; live.players = liveSanitizePlayers(msg.players); liveDoFinal();
+    live.phase = 'final'; live.players = liveSanitizePlayers(msg.players);
+    live.superlatives = liveSanitizeSuperlatives(msg.superlatives);
+    liveDoFinal();
   }
   else if(msg.t === 'lobby'){
     live.phase = 'lobby'; live.players = liveSanitizePlayers(msg.players);
     live.cat = liveSanitizeCat(msg.cat); if(msg.diff) live.diff = liveSanitizeDiff(msg.diff);
+    if(msg.preset) live.preset = liveSanitizePreset(msg.preset);
+    live.superlatives = null;
     show('live'); liveRenderLobby();
   }
   else if(msg.t === 'react'){ liveShowStamp(msg.name, msg.word); }
@@ -4130,10 +4381,10 @@ function liveGuestData(msg){
 }
 
 /* ----- shared local flow ----- */
-function liveBeginRun(cat, seed, diff, startIdx, score, correct){
+function liveBeginRun(cat, seed, diff, preset, startIdx, score, correct){
   state.mode = 'gauntlet';
   state.challengeCode = null;
-  setupGauntletRun(cat, seed, diff);
+  setupGauntletRun(cat, seed, diff, gauntletCountsFor(liveSanitizePreset(preset)));
   if(startIdx){
     gauntlet.idx = startIdx;
     gauntlet.score = score || 0;
@@ -4147,6 +4398,7 @@ function liveBeginRun(cat, seed, diff, startIdx, score, correct){
   }
   $('live-standings').classList.add('hidden');
   $('live-reactions').classList.add('hidden');
+  $('live-reveal').classList.add('hidden');
   $('live-stamps').innerHTML = '';
   show('gauntlet');
   gauntletHud();
@@ -4165,6 +4417,7 @@ function liveScheduleQuestion(idx){
   $('g-timer-row').classList.remove('hidden');
   $('live-standings').classList.add('hidden');
   $('live-reactions').classList.add('hidden');
+  liveClearReveal();
   $('live-stamps').innerHTML = '';
   $('g-still-wrap').classList.add('hidden');
   $('g-text').classList.add('hidden');
@@ -4175,7 +4428,7 @@ function liveScheduleQuestion(idx){
   var prompt = $('g-prompt');
   prompt.classList.remove('hidden');
   prompt.textContent = 'House lights down…';
-  $('g-format-label').textContent = 'Question ' + (idx + 1) + ' of ' + GAUNTLET_TOTAL;
+  $('g-format-label').textContent = 'Question ' + (idx + 1) + ' of ' + gauntletTotal();
   $('g-worth').textContent = '';
   gauntlet.idx = idx;
   gauntletHud();
@@ -4194,6 +4447,10 @@ function liveOnLocalAnswer(result){
     me.correct = gauntlet.correct;
     me.lastPoints = result.points;
     me.lastCorrect = result.correct;
+    me.lastAnswer = result.answerLabel || '';
+    me.lastMs = result.ms || 0;
+    if(live.role === 'host')
+      liveRecordAnswer(me, live.idx, result.correct, result.answerLabel, result.ms);
   }
   liveRenderProgress();
   if(live.role === 'host'){
@@ -4201,29 +4458,156 @@ function liveOnLocalAnswer(result){
     liveHostMaybeReveal();
   } else {
     liveSendHost({t:'answer', idx:live.idx, points:result.points,
-      correct:result.correct, score:gauntlet.score, correctCount:gauntlet.correct});
+      correct:result.correct, score:gauntlet.score, correctCount:gauntlet.correct,
+      answer:result.answerLabel || '', ms:result.ms || 0});
   }
+}
+function liveClearReveal(){
+  live.revealTimers.forEach(function(t){ clearTimeout(t); });
+  live.revealTimers = [];
+  $('live-reveal').classList.add('hidden');
+  $('live-reveal').innerHTML = '';
+}
+/* Party Mode: answers flip one by one, slowest lock first, fastest last.
+   Returns how long the sequence runs so the host pace can leave room
+   for the shouting before auto-advancing. */
+function livePartyReveal(){
+  var box = $('live-reveal');
+  var rows = live.players.filter(function(p){ return !p.pending; })
+    .slice().sort(function(a, b){
+      return liveNum(b.lastMs) - liveNum(a.lastMs) || a.name.localeCompare(b.name);
+    });
+  if(!rows.length){ box.classList.add('hidden'); return 0; }
+  var correct = rows.filter(function(p){ return p.lastCorrect; });
+  var fastest = correct.slice().sort(function(a, b){
+    return liveNum(a.lastMs) - liveNum(b.lastMs); })[0];
+  var slowest = correct.slice().sort(function(a, b){
+    return liveNum(b.lastMs) - liveNum(a.lastMs); })[0];
+  var dur = gauntletTime(gauntlet.questions[live.idx].level);
+  var confident = rows.filter(function(p){
+    return !p.lastCorrect && p.lastAnswer && liveNum(p.lastMs) < dur*0.5;
+  }).sort(function(a, b){ return liveNum(a.lastMs) - liveNum(b.lastMs); })[0];
+  var html = '<div class="live-reveal-head">The room answers</div>';
+  rows.forEach(function(p){
+    var callout = '';
+    if(fastest && p.id === fastest.id)
+      callout = '<span class="r-callout">Fastest finger</span>';
+    else if(slowest && correct.length > 1 && p.id === slowest.id)
+      callout = '<span class="r-callout roast">Got there eventually</span>';
+    else if(confident && p.id === confident.id)
+      callout = '<span class="r-callout roast">Confidently wrong</span>';
+    var answer = p.lastAnswer
+      ? (p.lastCorrect ? '✓ ' : '✕ ') + gauntletEscape(p.lastAnswer)
+      : '— no answer, clock won';
+    html += '<div class="reveal-row ' + (p.lastCorrect ? 'ok' : 'no') + '">' +
+      '<span class="r-name">' + gauntletEscape(p.name) +
+        (p.id === live.myId ? ' <span class="live-you">(you)</span>' : '') + '</span>' +
+      '<span class="r-answer">' + answer + '</span>' + callout +
+      '<span class="r-time">' + (liveNum(p.lastMs)/1000).toFixed(1) + 's</span>' +
+      '<span class="r-pts">' + signed(liveNum(p.lastPoints)) + '</span></div>';
+  });
+  box.innerHTML = html;
+  box.classList.remove('hidden');
+  var reduced = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var step = reduced ? 0 : 620;
+  var rowEls = box.querySelectorAll('.reveal-row');
+  rowEls.forEach(function(el, i){
+    live.revealTimers.push(setTimeout(function(){
+      el.classList.add('shown');
+    }, 350 + i*step));
+  });
+  return 350 + rowEls.length*step;
 }
 function liveDoReveal(){
   if(!gauntlet.answered) gauntletAnswer(null); /* forced lock-in at the whistle */
   gauntletRevealPending();
   liveRenderStandings($('live-standings'),
-    'Standings · after question ' + (live.idx + 1) + ' of ' + GAUNTLET_TOTAL);
-  $('live-standings').classList.remove('hidden');
-  $('live-reactions').classList.remove('hidden');
+    'Standings · after question ' + (live.idx + 1) + ' of ' + gauntletTotal());
+  var partyMs = 0;
+  if(live.preset === 'party'){
+    $('live-standings').classList.add('hidden');
+    $('live-reactions').classList.add('hidden');
+    partyMs = livePartyReveal();
+    live.revealTimers.push(setTimeout(function(){
+      if(live.phase !== 'reveal') return;
+      $('live-standings').classList.remove('hidden');
+      $('live-reactions').classList.remove('hidden');
+    }, partyMs + 500));
+  } else {
+    liveClearReveal();
+    $('live-standings').classList.remove('hidden');
+    $('live-reactions').classList.remove('hidden');
+  }
   liveRenderProgress();
   var nb = $('g-next-btn');
   if(live.role === 'host'){
-    nb.textContent = live.idx >= GAUNTLET_TOTAL-1 ? 'Final standings →' :
+    nb.textContent = live.idx >= gauntletTotal()-1 ? 'Final standings →' :
       (gauntlet.questions[live.idx + 1].level !== gauntlet.questions[live.idx].level
         ? 'Level ' + GAUNTLET_LEVELS[gauntlet.questions[live.idx].level + 1].roman + ' →'
         : 'Next →');
     nb.classList.remove('hidden');
     clearTimeout(live.advanceTimer);
-    live.advanceTimer = setTimeout(liveHostNext, 9000);
+    live.advanceTimer = setTimeout(liveHostNext,
+      live.preset === 'party' ? partyMs + 7000 : 9000);
   } else {
     nb.classList.add('hidden');
   }
+}
+
+/* ----- Party superlatives: host computes, room receives ----- */
+function liveComputeSuperlatives(){
+  var players = live.players.filter(function(p){ return !p.pending && p.stats; });
+  var out = [];
+  function secs(ms){ return (ms/1000).toFixed(1) + 's'; }
+  var fastest = players.filter(function(p){ return p.stats.fastCorrectMs !== null; })
+    .sort(function(a, b){ return a.stats.fastCorrectMs - b.stats.fastCorrectMs; })[0];
+  if(fastest) out.push({title:'Fastest finger', name:fastest.name,
+    detail:'Locked a correct answer in ' + secs(fastest.stats.fastCorrectMs) + '.'});
+  var confident = players.filter(function(p){ return p.stats.wrong >= 2; })
+    .sort(function(a, b){
+      return b.stats.wrong - a.stats.wrong ||
+        (a.stats.wrongMs/a.stats.wrong) - (b.stats.wrongMs/b.stats.wrong);
+    })[0];
+  if(confident) out.push({title:'Confidently wrong', name:confident.name,
+    detail:'Wrong ×' + confident.stats.wrong + ', averaging ' +
+      secs(confident.stats.wrongMs/confident.stats.wrong) + ' a guess. No hesitation.'});
+  var carried = players.map(function(p){
+      var diff = p.stats.bolly - p.stats.holly;
+      return {p:p, diff:diff, side:diff > 0 ? 'Bollywood' : 'Hollywood',
+        n:Math.abs(diff), total:p.stats.bolly + p.stats.holly};
+    }).filter(function(x){ return x.n >= 2 && x.total >= 3; })
+    .sort(function(a, b){ return b.n - a.n; })[0];
+  if(carried) out.push({title:carried.side + ' carried', name:carried.p.name,
+    detail:(carried.side === 'Bollywood' ? carried.p.stats.bolly : carried.p.stats.holly) +
+      ' of ' + carried.total + ' correct answers were ' + carried.side + '.'});
+  var statue = players.filter(function(p){ return p.stats.timeouts >= 2; })
+    .sort(function(a, b){ return b.stats.timeouts - a.stats.timeouts; })[0];
+  if(statue && out.length < 4) out.push({title:'The statue', name:statue.name,
+    detail:'Sat out ×' + statue.stats.timeouts + '. The clock sends its regards.'});
+  return out.slice(0, 4);
+}
+function liveSanitizeSuperlatives(list){
+  if(!Array.isArray(list)) return null;
+  return list.slice(0, 4).map(function(x){
+    x = x || {};
+    return {title:String(x.title || '').slice(0, 40),
+      name:String(x.name || '').slice(0, 24),
+      detail:String(x.detail || '').slice(0, 120)};
+  }).filter(function(x){ return x.title && x.name; });
+}
+function liveRenderSuperlatives(){
+  var box = $('live-superlatives');
+  var list = live.preset === 'party' ? live.superlatives : null;
+  if(!list || !list.length){ box.classList.add('hidden'); box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="live-supers-head">Party superlatives</div>' +
+    '<div class="live-supers-grid">' + list.map(function(x){
+      return '<div class="super-card"><span class="s-title">' +
+        gauntletEscape(x.title) + '</span><span class="s-name">' +
+        gauntletEscape(x.name) + '</span><span class="s-detail">' +
+        gauntletEscape(x.detail) + '</span></div>';
+    }).join('') + '</div>';
+  box.classList.remove('hidden');
 }
 function liveDoFinal(){
   endGauntlet(); /* live-aware: podium, rematch, room standings */
@@ -4251,6 +4635,7 @@ function liveRenderProgress(){
   if(!live.active){ el.classList.add('hidden'); return; }
   el.classList.remove('hidden');
   var html = '<span class="live-progress-label">Room ' + gauntletEscape(live.code) +
+    (live.preset === 'party' ? ' · Party' : '') +
     ' · ' + gauntletEscape(DIFFS[liveSanitizeDiff(live.diff)].name) + '</span>';
   live.players.forEach(function(p){
     var cls = 'live-chip', mark = '';
@@ -4304,6 +4689,8 @@ function liveTeardown(){
   live.active = false; live.role = null; live.peer = null;
   live.conns = {}; live.hostConn = null; live.players = [];
   live.phase = 'idle'; live.myId = null; live.joining = false; live.diff = 'buff';
+  live.superlatives = null;
+  liveClearReveal();
   $('live-progress').classList.add('hidden');
   $('live-standings').classList.add('hidden');
   $('live-reactions').classList.add('hidden');
@@ -4324,7 +4711,8 @@ function liveHostLeft(){
 }
 
 /* ----- live wiring ----- */
-$('live-open-create').addEventListener('click', function(){ liveOpenScreen(false); });
+$('live-open-party').addEventListener('click', function(){ liveOpenScreen(false, 'party'); });
+$('live-open-create').addEventListener('click', function(){ liveOpenScreen(false, 'full'); });
 $('live-open-join').addEventListener('click', function(){ liveOpenScreen(true); });
 $('live-create-room-btn').addEventListener('click', liveCreateRoom);
 $('live-join-room-btn').addEventListener('click', liveJoinRoom);
@@ -4343,10 +4731,11 @@ $('live-leave-lobby-btn').addEventListener('click', liveLeave);
 $('live-rematch-btn').addEventListener('click', liveHostStart);
 $('live-lobby-btn').addEventListener('click', liveHostToLobby);
 $('live-invite-btn').addEventListener('click', function(){
-  var text = '🎬 Still Got It? Live room ' + live.code +
+  var party = live.preset === 'party';
+  var text = '🎬 Still Got It? ' + (party ? 'Party Mode' : 'Live room') + ' ' + live.code +
     ' — open the game, tap Live Rooms, and join with code ' + live.code +
-    '. The Gauntlet on ' + DIFFS[liveSanitizeDiff(live.diff)].name +
-    ': twenty-two questions, everyone at once.';
+    '. ' + (party ? 'Nine questions, four minutes' : 'The Gauntlet, twenty-two questions') +
+    ' on ' + DIFFS[liveSanitizeDiff(live.diff)].name + ', everyone at once.';
   var note = $('live-invite-note');
   function copied(){ note.textContent = 'Copied. Send it to the group chat.'; }
   if(navigator.share){
@@ -4359,11 +4748,19 @@ $('live-invite-btn').addEventListener('click', function(){
     fallbackCopy(text, copied);
   }
 });
+document.querySelectorAll('[data-livepreset]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    if(live.role !== 'host' || live.phase !== 'lobby') return;
+    live.preset = liveSanitizePreset(btn.dataset.livepreset);
+    liveBroadcast({t:'settings', cat:live.cat, diff:live.diff, preset:live.preset});
+    liveRenderLobby();
+  });
+});
 document.querySelectorAll('[data-livecat]').forEach(function(btn){
   btn.addEventListener('click', function(){
     if(live.role !== 'host' || live.phase !== 'lobby') return;
     live.cat = btn.dataset.livecat;
-    liveBroadcast({t:'settings', cat:live.cat, diff:live.diff});
+    liveBroadcast({t:'settings', cat:live.cat, diff:live.diff, preset:live.preset});
     liveRenderLobby();
   });
 });
@@ -4371,7 +4768,7 @@ document.querySelectorAll('[data-livediff]').forEach(function(btn){
   btn.addEventListener('click', function(){
     if(live.role !== 'host' || live.phase !== 'lobby') return;
     live.diff = liveSanitizeDiff(btn.dataset.livediff);
-    liveBroadcast({t:'settings', cat:live.cat, diff:live.diff});
+    liveBroadcast({t:'settings', cat:live.cat, diff:live.diff, preset:live.preset});
     liveRenderLobby();
   });
 });
@@ -4379,8 +4776,22 @@ document.querySelectorAll('[data-react]').forEach(function(btn){
   btn.addEventListener('click', function(){ liveReact(btn.dataset.react); });
 });
 
+(function(){
+  var room = new URLSearchParams(window.location.search).get('room');
+  if(room && /^[A-Za-z0-9]{4}$/.test(room.trim())){
+    $('live-join-code').value = room.trim().toUpperCase();
+    liveOpenScreen(true);
+    liveMsg('Room ' + room.trim().toUpperCase() +
+      ' — tap Join room. Name optional; blank gets a stage name.');
+    setTimeout(function(){ try{ $('live-join-room-btn').focus(); }catch(e){} }, 120);
+  }
+})();
+
 /* Small hook for verifying Daily determinism / Deep Cut matching. */
-window.StillGotIt = {TOP200:TOP200, stillSrc:stillSrc, stillIndexFor:stillIndexFor, dailyFor:dailyFor, matchDeepCut:matchDeepCut, DEEP_CUT:DEEP_CUT, MOVIES:MOVIES, DIFFS:DIFFS, decodeChallenge:decodeChallenge, encodeChallenge:encodeChallenge, classicGame:classicGame, generateClassicIds:generateClassicIds, distractors:distractors, state:state, buildGauntlet:buildGauntlet, GAUNTLET_LEVELS:GAUNTLET_LEVELS, GAUNTLET_TOTAL:GAUNTLET_TOTAL, gauntletTime:gauntletTime, gauntletScoring:gauntletScoring, liveSanitizeDiff:liveSanitizeDiff, GAUNTLET_DIALOGUE:GAUNTLET_DIALOGUE, GAUNTLET_CAST:GAUNTLET_CAST, GAUNTLET_SONGPLOT:GAUNTLET_SONGPLOT, gauntlet:gauntlet, live:live, liveCode:liveCode, livePeerId:livePeerId};
+window.StillGotIt = {TOP200:TOP200, stillSrc:stillSrc, stillIndexFor:stillIndexFor, dailyFor:dailyFor, matchDeepCut:matchDeepCut, DEEP_CUT:DEEP_CUT, MOVIES:MOVIES, DIFFS:DIFFS, decodeChallenge:decodeChallenge, encodeChallenge:encodeChallenge, classicGame:classicGame, generateClassicIds:generateClassicIds, distractors:distractors, state:state, buildGauntlet:buildGauntlet, GAUNTLET_LEVELS:GAUNTLET_LEVELS, GAUNTLET_TOTAL:GAUNTLET_TOTAL, gauntletTime:gauntletTime, gauntletScoring:gauntletScoring, liveSanitizeDiff:liveSanitizeDiff, GAUNTLET_DIALOGUE:GAUNTLET_DIALOGUE, GAUNTLET_CAST:GAUNTLET_CAST, GAUNTLET_SONGPLOT:GAUNTLET_SONGPLOT, gauntlet:gauntlet, live:live, liveCode:liveCode, livePeerId:livePeerId,
+  PARTY_COUNTS:PARTY_COUNTS, PARTY_TOTAL:PARTY_TOTAL, gauntletTotal:gauntletTotal,
+  liveSanitizePreset:liveSanitizePreset, liveFunName:liveFunName,
+  liveComputeSuperlatives:liveComputeSuperlatives};
 
 </script>
 </body>
